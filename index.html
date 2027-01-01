@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Dört Kese</title>
+<meta name="claude:search" content="Dört Kese is a personal money tracker in Turkish for one person. It keeps bank accounts, credit cards with debt and due dates, cash, meal cards, savings and investments, and logs every expense, income and transfer with the account it used. Subscriptions, salary and other recurring items wait for approval on their day. It has a calendar, monthly budget, balance forecast, spending statistics by group and category, net worth history, savings goals, loans, trips and a long term projection. Also called a budget app, expense tracker or wallet.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f0e6">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dört Kese">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" as="image" type="image/webp" href="icons/logolar.webp">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <div id="scroll">
+    <p id="sync" role="status" hidden></p>
+    <main id="main" tabindex="-1"></main>
+  </div>
+  <button type="button" id="sky" data-do="sky"></button>
+  <button type="button" id="me" data-do="settings" aria-label="Ayarlar ve yedek"></button>
+  <nav id="nav" aria-label="Bölümler"><div class="in">
+    <a href="#varliklar" id="n-varliklar"><span>Varlıklar</span></a>
+    <a href="#hedefler" id="n-hedefler"><span>Hedefler</span></a>
+    <a href="#hareketler" id="n-hareketler"><span>Hareketler</span></a>
+    <a href="#butce" id="n-butce"><span>Bütçe</span></a>
+    <a href="#istatistik" id="n-istatistik"><span>İstatistik</span></a>
+  </div></nav>
+</div>
+
+<dialog id="d-flow" aria-label="Kayıt"><div class="p-head" id="d-flow-head"></div><div class="p-body" id="d-flow-body"></div><div class="p-foot" id="d-flow-foot"></div></dialog>
+<dialog id="d-sheet" aria-labelledby="d-sheet-t"><div class="p-head" id="d-sheet-head"></div><div class="p-body" id="d-sheet-body"></div><div class="p-foot" id="d-sheet-foot"></div></dialog>
+<dialog id="d-pick" aria-labelledby="d-pick-t"><div class="p-head" id="d-pick-head"></div><div class="p-body" id="d-pick-body"></div><div class="p-foot" id="d-pick-foot"></div></dialog>
+<dialog id="d-ask" aria-labelledby="ask-title" aria-describedby="ask-text">
+  <h2 id="ask-title" tabindex="-1"></h2><p id="ask-text"></p>
+  <div class="ctas"><button type="button" class="cta line" data-do="close">Vazgeç</button><button type="button" class="cta" id="ask-yes" data-do="yes"></button></div>
+</dialog>
+<div id="splash" aria-hidden="true"><svg class="mascot" viewBox="0 12 100 108"><path class="m-body" d="M41 40C27 46 8 62 8 86C8 106 26 116 50 116C74 116 92 106 92 86C92 62 73 46 59 40Z"/><path class="m-shade" d="M59 40C73 46 92 62 92 86c0 20-18 30-42 30 22-8 30-24 27-42C75 60 68 49 59 40z"/><path class="m-ruff" d="M41 42C37 35 33 29 30 21C36 25 39 19 44 23C47 19 53 19 56 23C61 19 64 25 70 21C67 29 63 35 59 42Z"/><rect class="m-cord" x="37" y="35" width="26" height="9" rx="4.500"/><path class="m-cord-l" d="M42 44c-3 6-2 11-6 15M46 44c0 5 2 9-1 14"/><circle class="m-cheek" cx="27" cy="88" r="6"/><circle class="m-cheek" cx="73" cy="88" r="6"/><g class="m-eyes"><circle cx="36" cy="78" r="4.600"/><circle cx="64" cy="78" r="4.600"/><circle class="m-glint" cx="37.600" cy="76.300" r="1.500"/><circle class="m-glint" cx="65.600" cy="76.300" r="1.500"/></g><path class="m-line" d="M43 88q7 8 14 0"/></svg><b>Dört Kese</b></div>
+<div id="toast" role="status"><span id="toast-text" data-do="hush"></span><button type="button" id="toast-act" data-do="toast"></button></div>
+
+<script src="cats.js"></script>
+<script src="logos.js"></script>
+<script src="core.js"></script>
+<script src="store.js"></script>
+<script src="carry.js"></script>
+<script src="art.js"></script>
+<script src="charts.js"></script>
+<script src="ui.js"></script>
+<script src="money.js"></script>
+<script src="plan.js"></script>
+<script src="insight.js"></script>
+<script src="goals.js"></script>
+<script src="flow.js"></script>
+<script src="setup.js"></script>
+<script src="aims.js"></script>
+<script src="sheets.js"></script>
+<script src="home.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

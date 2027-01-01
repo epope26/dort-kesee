@@ -1,0 +1,22 @@
+{
+  "name": "Dört Kese",
+  "short_name": "Dört Kese",
+  "description": "Tek kişilik para defteri: hesaplar ve kart borçları, harcama ve gelir, abonelikler ve maaş, takvim, bütçe, tahmin, hedefler ve yatırıma ayrılabilecek tutar.",
+  "lang": "tr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f0e6",
+  "theme_color": "#f4f0e6",
+  "categories": ["finance"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Harcama yaz", "url": "./#yeni", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Gelir yaz", "url": "./#gelir", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
