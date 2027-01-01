@@ -4,6 +4,8 @@ Telefonda tek kişinin kullanması için yazılmış Türkçe para defteri: hesa
 
 Uygulama: <https://epope26.github.io/dort-kesee/>
 
+Kayıtlar adım adım ya da **Söyle** düğmesiyle tek cümlede yazılır: "Dün market 450 lira, nakit". Cümle telefonun içinde kurallarla çözülür (`say.js`); uygulama mikrofonu dinlemez, sesi yazıya telefonun kendi klavyesi çevirir.
+
 ## Ana ekrana ekleme
 
 - **iPhone:** sayfayı Safari'de aç, Paylaş'a dokun, "Ana Ekrana Ekle"yi seç, "Ekle"ye dokun.
@@ -45,4 +47,4 @@ Derleme ve bağımlılık yok; klasörü bir web sunucusuyla açmak yeter:
 
 Bir dosya değişince `sw.js` içindeki `CACHE` ile `app.js` içindeki `kit.version` sayısı birlikte artırılır.
 
-Yazı tipi [Onest](https://fonts.google.com/specimen/Onest), SIL Open Font License 1.1 (`fonts/LICENSE.txt`). Marka logoları dışındaki çizimler bu uygulama için yapıldı.
+Yazı tipi [Inter](https://rsms.me/inter/), SIL Open Font License 1.1 (`fonts/LICENSE.txt`). Marka logoları dışındaki çizimler bu uygulama için yapıldı.

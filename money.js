@@ -5,7 +5,7 @@
   const { esc, ui, DO, SCRUB, now, once, m, amt, len, signed, seg, round, tone, catOf, groupOf, entryRow, soonRow, rows, net, tile, addTile, swap, wide, $ } = kit;
   const VIEW = (kit.VIEW = {});
   const TONES = (kit.TONES = ['#8a3a7c', '#0e7568', '#b23428', '#2f5cb0', '#8f5a08', '#56607a', '#ac2f66', '#443c4d', '#5a43ac', '#1f7646']);
-  const eye = () => round('hide', ui.hide ? 'eyeoff' : 'eye', ui.hide ? 'Tutarları göster' : 'Tutarları gizle', 'small ' + (ui.tab === 'varliklar' ? 'glass' : 'dim'));
+  const eye = () => round('hide', ui.hide ? 'eyeoff' : 'eye', ui.hide ? 'Tutarları göster' : 'Tutarları gizle', 'small bare');
   /* Toplam: solda gizleme düğmesi, ortada tutar, sağda para birimi. */
   const total = (k, tag, attrs = '') => `<div class="sumline">${eye()}<${tag} class="huge" ${attrs} ${len(k, true)}>${amt(k, true).replace(/\u00a0[^\u00a0]*$/, '')}<span class="sr"> ${esc(kit.sign())}</span></${tag}><span class="coin" aria-hidden="true">${esc(kit.sign())}</span></div>`;
   const worth = () => once('worth', (d, day) => C.worth(d, day));
@@ -81,7 +81,7 @@
       ['top', `<div class="in"><p class="lead">Toplam varlık</p>${total(w.total, 'a', 'href="#varliklar"')}${spareLine()}</div>`, 'plain'],
       ['home', kit.homeRow()],
       ['cards', `<div class="in"><div class="tiles">${kit.shownAccs().map((a) => tile(a)).join('')}${addTile()}</div></div>`],
-      ['acts', `<div class="three">${act('spend', 'out', 'k-out', 'Harcama')}${act('income', 'in', 'k-in', 'Gelir')}${act('move', 'swap', 'k-mv', 'Virman')}</div>`],
+      ['acts', `<div class="three four">${act('spend', 'out', 'k-out', 'Harcama')}${act('income', 'in', 'k-in', 'Gelir')}${act('move', 'swap', 'k-mv', 'Virman')}${act('say', 'mic', 'k-say', 'Söyle')}</div>`],
       ['find', `<div class="in">${ui.finding || ui.q ? '' : '<h2>İşlemler</h2>'}<label class="find${ui.finding || ui.q ? ' on' : ''}" for="q">${A.icon('find')}<input id="q" type="search" value="${esc(ui.q)}" placeholder="Market, YouTube, 1.250" autocomplete="off" enterkeyhint="search" aria-label="Hareketlerde ara"></label>`
         + `<button type="button" class="round edge" id="r-find" data-do="find" aria-label="Ara">${A.icon('find')}</button><button type="button" class="round edge badge${filters() ? ' on' : ''}" id="r-filter" data-do="filter" aria-label="Süz${filters() ? `, ${filters()} süzgeç açık` : ''}">${A.icon('filter')}${filters() ? `<i>${filters()}</i>` : ''}</button></div>`, 'stick' + (ui.finding || ui.q ? ' open' : '')],
       ['list', `<div class="in">${kit.opening() ? '<div class="blank">Kayıtların açılıyor</div>' : restRow() + history()}</div>`, 'sheet'],
@@ -100,12 +100,21 @@
     };
     return `<div class="scrub" data-scrub="${id}" data-n="${list.length}" data-fit="line" tabindex="0" role="group" aria-label="Çizgi grafik: ${esc(kit.sinceDay(points[0].d))} bugüne. Bir günü görmek için parmağını gezdir ya da ok tuşlarını kullan.">${g.html}<div id="${id}-tip"></div></div><div class="b-axis g-axis" style="padding:0 12px;margin-top:-20px"><span>${esc(C.shortDay(points[0].d))}</span><span>${n > 1 ? esc(C.shortDay(points.at(-1).d)) : ''}</span></div>`;
   }
+  /* Aynı gelişim renk renk. Kredi kartı, kredi ve eksiye düşen hesaplar borçtur; üsttekiler eksi borç, net varlığı verir. */
+  const KINDS = ['Günlük para', 'Birikim', 'Yatırımlar', 'Borçlar'];
+  function layers(all) {
+    const w = wide(), n = all.length, step = Math.max(1, Math.ceil(n / 180)), list = all.filter((_, i) => i % step === 0 || i === n - 1);
+    const pts = list.map((p, i) => { const up = [p.daily, p.save, p.invest].map((v) => Math.max(0, v)); return { x: i / (list.length - 1), up, down: sum(up) - p.total }; }), g = G.stack(pts, w, 236), seen = KINDS.map((_, i) => pts.some((p) => [...p.up, p.down][i]));
+    const read = (i) => `<small>${esc(kit.fullDay(list[i].d))}</small>${KINDS.map((t, k) => (seen[k] ? `<p><i class="s${k + 1}"></i><span>${t}</span><b class="num">${m(k < 3 ? pts[i].up[k] : -pts[i].down, true)}</b></p>` : '')).join('')}<p class="tot"><span>Net varlık</span><b class="num">${m(list[i].total, true)}</b></p>`;
+    SCRUB.varlik = (i) => { swap('varlik-tip', `<div class="cross" style="left:${g.X(pts[i].x) - 1}px"></div>`); swap('varlik-keys', read(i)); };
+    return `<div class="scrub" data-scrub="varlik" data-n="${list.length}" data-fit="line" tabindex="0" role="group" aria-label="Renk renk varlıklar: ${esc(kit.sinceDay(list[0].d))} bugüne. Bir günü görmek için parmağını gezdir ya da ok tuşlarını kullan.">${g.html}<div id="varlik-tip"></div></div><div class="b-axis g-axis" style="padding:0 12px;margin-top:-22px"><span>${esc(C.shortDay(list[0].d))}</span><span>${esc(C.shortDay(list.at(-1).d))}</span></div><div class="kinds" id="varlik-keys" aria-live="polite">${read(list.length - 1)}</div>`;
+  }
   function growth() {
     const { day } = now(), v = ui.v, from = { ay: C.addMonths(day, -1), yil: C.addMonths(day, -12), ytd: day.slice(0, 4) + '-01-01' }[v.span], all = once('line' + v.span, (d, t) => C.timeline(d, t, from));
-    const has = LINES[v.line] ? v.line : 'total', title = `<button type="button" id="r-line" data-do="line" style="display:flex;align-items:center;gap:6px;min-height:44px;font-weight:650;font-size:17px">${LINES[has]}${A.icon('down')}</button>`;
+    const has = LINES[v.line] && !v.stack ? v.line : 'total', title = `<div class="linehead"><button type="button" id="r-line" data-do="line" class="linebtn">${LINES[has]}${A.icon('down')}</button>${all.length > 1 ? `<button type="button" id="r-stack" data-do="stack" class="tri" aria-pressed="${Boolean(v.stack)}" aria-label="Renklerine ayır: günlük para, birikim, yatırım, borç"><i class="s1"></i><i class="s2"></i><i class="s3"></i></button>` : ''}</div>`;
     if (all.length < 2) return `<div style="padding:0 16px">${title}<div class="blank">${all.length ? `<b>${m(all[0][has])}</b>` : ''}Çizgi, en az iki günün kaydı olunca oluşur.</div></div>`;
     const pts = all.map((p) => ({ d: p.d, v: p[has] })), diff = pts.at(-1).v - pts[0].v;
-    return `<div style="padding:0 16px">${title}<p class="big-t ${diff > 0 ? 'up' : diff < 0 ? 'dn' : ''}">${signed(diff)}</p><p class="note" style="margin-bottom:12px">${esc(kit.sinceDay(pts[0].d))} beri</p></div>${trend(pts, 'varlik')}`;
+    return `<div style="padding:0 16px">${title}<p class="big-t">${signed(diff)}</p><p class="note" style="margin-bottom:12px">${esc(kit.sinceDay(pts[0].d))} beri</p></div>${v.stack ? layers(all) : trend(pts, 'varlik')}`;
   }
   function spread() {
     const w = worth(), d = now().data, by = ui.v.by;
@@ -185,6 +194,7 @@
     find: () => { ui.finding = true; kit.render(); $('q').focus(); },
     vspan: (b) => { ui.v.span = b.dataset.v; kit.render(); },
     vby: (b) => { ui.v.by = b.dataset.v; kit.render(); },
+    stack: () => { ui.v.stack = !ui.v.stack; kit.remember('renkli', ui.v.stack); kit.render(); },
     histmonth: (b) => { ui.v.open[b.dataset.v] = b.getAttribute('aria-expanded') !== 'true'; kit.render(); },
     setupoff: () => kit.commit([['prefs', { setup: 'off' }]], 'Liste kaldırıldı'),
   });

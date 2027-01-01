@@ -24,7 +24,7 @@
     tab: 'hareketler', acc: null, hide: Boolean(recall('gizle')), q: '', keep: {}, shown: 60, finding: false,
     b: { seg: 'takvim', key: null, day: null, reg: true, year: false, real: false, off: {}, at: null },
     s: { y: 'spend', span: 'ay', key: null, by: 'grup', at: null, keep: {} },
-    v: { span: 'tum', by: 'kategori', line: 'total', at: null, open: {} },
+    v: { span: 'tum', by: 'kategori', line: 'total', stack: Boolean(recall('renkli')), at: null, open: {} },
     h: { seg: 'hedefler', more: false, at: null },
   };
   const DO = {}; // data-do adı -> iş
@@ -155,8 +155,8 @@
   const sg = (s) => (s ? `<i class="sg">${s}</i>` : ''); // işaretle tutar arasında ince boşluk
   const chip = (text, cls = '') => `<span class="chip ${cls}">${esc(text)}</span>`;
   const rowBox = (id, act, look, face, title, sub, pill) => { const tag = act ? 'button' : 'div', n = pill.replace(/<[^>]*>/g, '').length; return `<li><${tag} ${act ? `type="button" id="${esc(id)}" ${act}` : ''} class="row ${look}">${face}<span class="tx"><b>${esc(title)}</b>${sub}</span><span class="pill${n > 17 ? ' long two' : n > 13 ? ' long' : ''}">${pill}</span></${tag}></li>`; };
-  /* Deftere yazılmış hareket. acc: o hesabın sayfasında, tutarın işareti hesaba göredir. */
-  function entryRow(r, { pre = 'a', date = false, acc = null, flat = false, trip = true, more = [] } = {}) {
+  /* Deftere yazılmış hareket. acc: o hesabın sayfasında, tutarın işareti hesaba göredir. act: düzeltmeyi açmak yerine yapılacak iş; pill: tutarın yerine. */
+  function entryRow(r, { pre = 'a', date = false, acc = null, flat = false, trip = true, more = [], act = '', pill = '' } = {}) {
     const { y, e } = r, { data } = now(), tags = [], reg = e.r ? `<u>${A.icon('again')}</u>` : '', title = C.titleOf(data, y, e);
     if (date) tags.push(chip(dayName(r.date)));
     if (!date && (y === 'spend' || y === 'income')) { const c = catOf(e.ct).n; if (low(c) !== low(title)) tags.push(chip(c)); }
@@ -170,7 +170,7 @@
     tags.push(...more.map((t) => chip(t)));
     const v = r.amount ?? e.a, plus = acc ? r.sign > 0 : y === 'income', minus = acc ? r.sign < 0 : y === 'spend';
     const look = (plus ? 'in-' : minus ? 'out' : y === 'invest' ? 'in-' : 'mv-') + (r.date <= now().day ? ' did' : '');
-    return rowBox(`${pre}-${e.id}-${r.k || 0}`, flat ? '' : `data-do="edit" data-y="${y}" data-v="${esc(e.id)}"`, look, faceOf(y, e, '', reg), title, chips(tags), sg(plus ? '+' : minus ? '−' : '') + m(v));
+    return rowBox(`${pre}-${e.id}-${r.k || 0}`, flat ? '' : act || `data-do="edit" data-y="${y}" data-v="${esc(e.id)}"`, look, faceOf(y, e, '', reg), title, chips(tags), pill || sg(plus ? '+' : minus ? '−' : '') + m(v));
   }
   /* Beklenen: düzenli ya da ertelenmiş ödeme, kart ekstresi, ileri tarihli kayıt. ask: onay bekliyor. */
   function soonRow(o, { pre = 's', ask = false, date = false, plain = false } = {}) {

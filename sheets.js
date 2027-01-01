@@ -341,7 +341,7 @@
     regular: (b) => sheet('regular', { y: b.dataset.v }),
     filter: () => sheet('filter', { ...ui.keep }),
     sfilter: () => sheet('sfilter', { ...ui.s.keep }),
-    line: () => pick('Hangi çizgi?', Object.entries(kit.LINES).filter(([id]) => id === 'total' || kit.worth()[id]).map(([id, n]) => [id, n, m(kit.worth()[id])]), (v) => { ui.v.line = v; kit.render(); }, ui.v.line),
+    line: () => pick('Hangi çizgi?', Object.entries(kit.LINES).filter(([id]) => id === 'total' || kit.worth()[id]).map(([id, n]) => [id, n, m(kit.worth()[id])]), (v) => { Object.assign(ui.v, { line: v, stack: false }); kit.remember('renkli', false); kit.render(); }, ui.v.line),
     spickmonth: () => { const at = (ui.s.key || now().day).slice(0, 7); sheet('month', { y: +at.slice(0, 4) }, { at, done: (k) => { ui.s.key = k + '-01'; ui.s.at = null; kit.render(); } }); },
     addon: (b) => sheet('addon', {}, { id: b.dataset.v }),
     budgetset: () => { const key = planKey(), { data } = now(), { limits, cushion } = C.limitsAt(data, key); sheet('budgetset', { start: data.prefs.startDay, cushion: C.plain(cushion || null), ...Object.fromEntries(Object.entries(limits).map(([g, v]) => ['l_' + g, C.plain(v)])) }, { key }); },

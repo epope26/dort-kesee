@@ -85,7 +85,7 @@
   VIEW.hedefler = () => {
     const at = ui.h.seg, title = { hedefler: 'Hedefler', krediler: 'Krediler', gidis: 'Gidişat' }[at];
     kit.after = null;
-    const top = ['top', `<div class="in"><h1>${title}</h1><div style="margin-top:14px">${seg('hseg', [['hedefler', 'Hedefler', 'target'], ['krediler', 'Krediler', 'bank'], ['gidis', 'Gidişat', 'trend']], at, 'paperseg')}</div>${at === 'hedefler' && now().data.goals.length ? `<div class="tools" style="margin:6px 0 4px"><span class="note" style="font-weight:650">Ayrıntı</span>${toggle('id="h-more" data-set="more"', ui.h.more, 'Hedeflerin ayrıntısını göster')}</div>` : '<div style="height:14px"></div>'}</div>`, 'plain'];
+    const top = ['top', `<div class="in"><h1>${title}</h1><div style="margin-top:14px">${seg('hseg', [['hedefler', 'Hedefler', 'target'], ['krediler', 'Krediler', 'bank'], ['gidis', 'Gidişat', 'trend']], at, 'paperseg')}</div>${at === 'hedefler' && now().data.goals.length ? `<div class="tools more"><span class="note">Ayrıntı</span>${toggle('id="h-more" data-set="more"', ui.h.more, 'Hedeflerin ayrıntısını göster')}</div>` : '<div style="height:14px"></div>'}</div>`, 'plain'];
     return [top, ...(at === 'gidis' ? outlook() : [[at, at === 'krediler' ? loans() : goals()]])];
   };
 

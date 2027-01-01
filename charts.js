@@ -9,7 +9,7 @@
   /* ---------- halka: Bütçe ----------
      parts: [{ v, c renk, i simge }]; simgeler halkanın dışında, dilimin ortasına denk gelen yerde durur. */
   function donut(parts, center) {
-    const total = sum(parts, 'v'), R = 78, W = 21, len = 2 * Math.PI * R, gap = parts.length > 1 ? 2.5 : 0;
+    const total = sum(parts, 'v'), R = 72, W = 21.5, len = 2 * Math.PI * R, gap = parts.length > 1 ? 2.5 : 0;
     let at = 0;
     const arcs = parts.map((p) => {
       const part = total ? p.v / total : 0, a = { ...p, from: at, part, mid: (at + part / 2) * 360 };
@@ -23,7 +23,7 @@
       if (d < near) { a.deg -= (near - d) / 2; b.deg += (near - d) / 2; }
     });
     const ring = arcs.map((a) => `<circle r="${R}" cx="120" cy="120" fill="none" stroke="${a.c}" stroke-width="${W}" stroke-dasharray="${f(Math.max(0.6, a.part * len - gap))} ${f(len)}" stroke-dashoffset="${f(-a.from * len)}" transform="rotate(-90 120 120)"/>`).join('');
-    const tags = marks.map((a) => { const t = ((a.deg - 90) * Math.PI) / 180; return `<span class="d-mark" style="left:${f(50 + 44.500 * Math.cos(t))}%;top:${f(50 + 44.500 * Math.sin(t))}%;background:${a.c}">${icon(a.i)}</span>`; }).join('');
+    const tags = marks.map((a) => { const t = ((a.deg - 90) * Math.PI) / 180; return `<span class="d-mark" style="left:${f(50 + 44.2 * Math.cos(t))}%;top:${f(50 + 44.2 * Math.sin(t))}%;background:${a.c}">${icon(a.i)}</span>`; }).join('');
     return `<div class="donut"><svg viewBox="0 0 240 240" aria-hidden="true"><circle class="d-bed" r="${R}" cx="120" cy="120" stroke-width="${W}"/>${ring}</svg>${tags}<div class="d-mid">${center}</div></div>`;
   }
 
@@ -83,6 +83,15 @@
     return { X, Y, html: `<svg class="line" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><defs><linearGradient id="${id}-g" x1="0" y1="0" x2="0" y2="1"><stop class="l-a" offset="0"/><stop class="l-b" offset="1"/></linearGradient></defs>`
       + `<path fill="url(#${id}-g)" d="${line}L${X(points.at(-1).x)} ${bed}L${X(points[0].x)} ${bed}Z"/><path class="l-bed" d="M0 ${bed}H${w}"/><path class="l-line" d="${line}"/>`
       + [points[0], points.at(-1)].map((p) => `<circle class="l-dot" cx="${X(p.x)}" cy="${Y(p.v)}" r="4"/>`).join('') + '</svg>' };
+  }
+
+  /* ---------- renk renk: Varlıkların gelişimi ----------
+     points: [{ x 0…1, up: [günlük para, birikim, yatırım], down: borç }], hepsi sıfır ya da üstü. Varlıklar sıfırın üstünde yığılır, borç altında durur. */
+  function stack(points, w, h) {
+    const hi = Math.max(1, ...points.map((p) => sum(p.up))), lo = Math.max(0, ...points.map((p) => p.down)), top = 8, k = (h - 30 - top) / (hi + lo), zero = top + hi * k;
+    const X = (x) => f(x * w), Y = (v) => f(zero - v * k), at = (p, n) => sum(p.up.slice(0, n));
+    const band = (cls, a, b) => `<path class="${cls}" d="M${points.map((p) => `${X(p.x)} ${Y(a(p))}`).join('L')}L${points.slice().reverse().map((p) => `${X(p.x)} ${Y(b(p))}`).join('L')}Z"/>`;
+    return { X, html: `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><g class="s-all">${['s1', 's2', 's3'].map((cls, i) => (points.some((p) => p.up[i]) ? band(cls, (p) => at(p, i + 1), (p) => at(p, i)) : '')).join('')}${lo ? band('s4', () => 0, (p) => -p.down) : ''}</g><path class="l-bed" d="M0 ${f(zero)}H${w}"/></svg>` };
   }
 
   /* ---------- akış: Paran nereye gidiyor ----------
@@ -146,5 +155,5 @@
       + `<path class="g-flat" d="M${path(flat).join('L')}"/><path class="g-line" d="M${path(main).join('L')}"/><circle class="g-end" cx="${X(n)}" cy="${Y(main[n])}" r="4.500"/></svg><div class="b-axis g-axis" style="padding:0 12px">${labels.map((l) => `<span>${l}</span>`).join('')}</div>` };
   }
 
-  root.DK.charts = { donut, treemap, bars, area, flow, balance, growth };
+  root.DK.charts = { donut, treemap, bars, area, stack, flow, balance, growth };
 })(globalThis);

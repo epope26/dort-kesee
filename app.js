@@ -63,7 +63,7 @@
   }
   /* Tarayıcının üst çubuğu açık bölümün rengini alır. */
   function paintBar() {
-    const el = main.querySelector('.strip, .head'), c = getComputedStyle(el || document.body).getPropertyValue(el ? '--h1' : '--paper').trim(), meta = document.querySelector('meta[name=theme-color]');
+    const el = main.querySelector('.strip, .head'), c = getComputedStyle(el || document.body).getPropertyValue(el ? '--h0' : '--paper').trim(), meta = document.querySelector('meta[name=theme-color]');
     if (c && meta.content !== c) meta.content = c;
   }
   const SYNC = { waiting: 'Kaydın bu cihazda, hesabına gönderiliyor.', late: 'Hesabına ulaşılamadı. Yazdıkların bu cihazda duruyor, bağlanınca gönderilecek.', stuck: 'Hesabın bir kaydı kabul etmedi; bu cihazda duruyor. Ayarlardan yedek al.', device: 'Bu görünümde hesabına kayıt yapılamıyor; yazdıkların yalnızca bu cihazda.', volatile: 'Bu tarayıcı kayıt tutmuyor. Sayfayı kapatınca yazdıkların silinir.' };
@@ -214,6 +214,18 @@
     if (Math.abs(x) > 50 && Math.abs(x) > 1.8 * Math.abs(y)) { const b = main.querySelector(`.strip button:${x > 0 ? 'first' : 'last'}-child`); if (b) { if (ev.cancelable) ev.preventDefault(); b.click(); } }
   });
   main.addEventListener('touchcancel', () => { from = null; }, { passive: true });
+  /* iPhone'da klavye sayfayı daraltmaz, altını örter. Tam ekran formun örtülen yüksekliği --kb'ye yazılır. */
+  const view = window.visualViewport, flow = $('d-flow');
+  function keyboard() {
+    const el = document.activeElement, on = flow.open && flow.contains(el) && /^(?:INPUT|TEXTAREA)$/.test(el.tagName) && !/^(?:checkbox|date)$/.test(el.type) && view.scale < 1.05;
+    const h = on ? Math.round(flow.offsetHeight - view.offsetTop - view.height) : 0, kb = h > 60 ? h : 0;
+    if (kb === +(flow.dataset.kb || 0)) return;
+    if (kb) flow.dataset.kb = kb; else delete flow.dataset.kb;
+    flow.style.setProperty('--kb', kb + 'px');
+    const body = $('d-flow-body'), low = kb ? el.getBoundingClientRect().bottom + 12 - body.getBoundingClientRect().bottom : 0;
+    if (low > 0) body.scrollTop += low; // yazılan kutu düğmenin altında kalmasın
+  }
+  if (view) { for (const k of ['resize', 'scroll']) view.addEventListener(k, keyboard); for (const k of ['focusin', 'focusout']) document.addEventListener(k, () => setTimeout(keyboard)); }
   $('nav').addEventListener('focusin', () => $('app').classList.remove('tuck'));
   let width = window.innerWidth;
   addEventListener('resize', () => { if (window.innerWidth !== width) { width = window.innerWidth; render(); kit.redraw(); } onScroll(); });
@@ -221,8 +233,9 @@
   /* ---------- adres, zaman, bağlantı ---------- */
   const OLD = { ozet: 'hareketler', hareket: 'hareketler', cuzdan: 'varliklar', duzenli: 'butce', harcama: 'hareketler', aylar: 'istatistik', yatirim: 'varliklar' }; // önceki sürümlerin adresleri
   const START = { yeni: 'spend', gelir: 'income', kur: 'home' };
+  const plain = (s) => { try { return decodeURIComponent(s); } catch { return ''; } }; // bozuk bir adres açılışı durdurmasın
   function route() {
-    const h = decodeURIComponent(location.hash.slice(1));
+    const h = plain(location.hash.slice(1));
     if (START[h]) { location.replace('#hareketler'); DO[START[h]]({ dataset: {} }); return; } // ana ekrandaki kısayol, kurulum bağlantısı
     const [, acc] = h.match(/^(?:hesap|kart)-(.+)$/) || [], tab = acc ? 'hesap' : TABS.includes(h) ? h : OLD[h] || 'hareketler';
     if (acc && ui.tab !== 'hesap') ui.from = ui.tab;
@@ -253,7 +266,7 @@
     });
     sw.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
   }
-  kit.version = 7;
+  kit.version = 8;
   /* Kendi adresinde: ana ekrana kurulabilir ve bağlantısız açılır. */
   if (!inClaude && /^https?:$/.test(location.protocol)) {
     if (!kit.place.ios) document.head.insertAdjacentHTML('beforeend', '<link rel="manifest" href="manifest.webmanifest">'); // iPhone'da simge sayfanın o anki adresiyle açılsın (home.js)

@@ -46,7 +46,7 @@
     const title = span === 'tum' ? `${esc(kit.sinceDay(a))} beri` : a <= day && b >= day ? SAY[span][0] : span === 'ay' ? C.monthTitle(a.slice(0, 7)) : span === 'yil' ? a.slice(0, 4) : C.spanText(a, b);
     SCRUB.stat = (i) => { ui.s.at = i; kit.render(); };
     const tip = sel ? [Math.max(64, Math.min(w - 64, ((at + 0.5) / cols.length) * w)), `${esc(sel.n)}<b>${m(sel.v)}</b>`] : null;
-    const head = `<div style="display:flex;gap:8px;align-items:center"><div style="flex:1">${seg('sy', [['spend', 'Harcama'], ['income', 'Gelir']], y, 'side')}</div>${span === 'ay' ? `<button type="button" class="cta small soft" id="s-year" data-do="spickmonth" style="padding-inline:14px;background:var(--sunk);color:var(--ink)">${a.slice(0, 4)}</button>` : ''}<span class="badge" style="position:relative">${round('sfilter', 'filter', `Süz${filters ? `, ${filters} süzgeç açık` : ''}`, 'sunk')}${filters ? `<i>${filters}</i>` : ''}</span>${ui.s.key || filters ? round('sreset', 'reset', 'Bugüne dön, süzgeci kaldır', 'sunk') : ''}</div>`;
+    const head = `<div class="pickrow"><div>${seg('sy', [['spend', 'Harcama'], ['income', 'Gelir']], y, 'side slim')}</div>${span === 'ay' ? `<button type="button" class="yearbtn" id="s-year" data-do="spickmonth" aria-label="${a.slice(0, 4)}, ay seç">${a.slice(0, 4)}</button>` : ''}<span class="badge" style="position:relative">${round('sfilter', 'filter', `Süz${filters ? `, ${filters} süzgeç açık` : ''}`, 'sunk small')}${filters ? `<i>${filters}</i>` : ''}</span>${ui.s.key || filters ? round('sreset', 'reset', 'Bugüne dön, süzgeci kaldır', 'sunk small') : ''}</div>`;
     const cls = y === 'income' ? 'up' : 'dn', few = cols.length <= 7;
     const none = `<div class="blank" style="padding:30px 0 8px;--c:var(--${y === 'income' ? 'in' : 'out'})">${A.emptyPurse}<b>${a > day ? (y === 'income' ? 'Bu aralıkta henüz gelir yok' : 'Bu aralıkta henüz harcama yok') : y === 'income' ? 'Gelir yazılmamış' : 'Harcama yazılmamış'}</b>${filters ? 'Süzgeci kaldırınca diğer kayıtlar görünür.' : ''}</div>`;
     return `<div class="card" style="--c:var(--${y === 'income' ? 'up' : 'down'})">${head}<div class="trio"><div><p class="big ${cls}">${m(s.total, true)}</p><small>${title}</small></div><div><b class="${cls}">${m(s.perDay, true)}</b><small>ortalama / gün</small></div></div>${versus(s.total, a, b)}${s.total ? `<div class="${sel ? 'has' : ''}" style="padding-top:26px">${G.bars(cols.map((c, i) => ({ ...c, at: i === at })), 'stat', tip).replace('class="bars"', `class="bars${few ? ' few' : ''}"`)}</div>${sel?.v ? `<button type="button" class="cta soft" id="s-day" data-do="sday" style="margin-top:14px;min-height:46px;font-size:15px">${esc(sel.n)}: kayıtları gör</button>` : ''}` : none}</div>`;
@@ -54,7 +54,7 @@
   /* Kutucuklar ve aynı bilginin listesi. */
   function breakdown(s) {
     const { by, y } = ui.s, d = now().data, pct = (v) => { const p = Math.round((v / s.total) * 100); return p ? `%${p}` : "%1'den az"; };
-    const switcher = `<div style="margin:18px 0 14px">${seg('sby', [['yok', '<span class="sr">Gruplama yok</span>', 'none'], ['grup', 'Gruba göre'], ['kat', 'Kategoriye göre']], by, 'paperseg by')}</div>`;
+    const switcher = `<div style="margin:18px 0 14px">${seg('sby', [['yok', '<span class="sr">Gruplama yok</span>', 'none'], ['grup', 'Gruba göre'], ['kat', 'Kategoriye göre']], by, 'paperseg slim by')}</div>`;
     if (!s.total) return switcher + '<p class="note mid" style="padding:18px 0">Henüz veri yok</p>';
     const all = [{ id: '', n: y === 'income' ? 'Gelirler' : 'Harcamalar', c: y === 'income' ? '#2f8a58' : '#b23a40', i: y === 'income' ? 'cash' : 'bag', v: s.total, t: m(s.total, true) }];
     const items = by === 'yok' ? all : by === 'grup' && y !== 'income' ? s.groups.map((x) => { const g = d.cats.group[x.id]; return { id: g.id, n: esc(g.n), c: g.c, i: g.i, v: x.amount, t: m(x.amount, true) }; }) : s.cats.map((x, i) => { const c = catOf(x.id), g = groupOf(x.id); return { id: x.id, n: esc(c.n), c: y === 'income' ? ['#1d7a41', '#2b57a8', '#7a5210', '#6b2560', '#0e7568', '#5a43ac'][i % 6] : g.c, i: c.i, v: x.amount, t: m(x.amount, true) }; });
@@ -74,7 +74,7 @@
   VIEW.istatistik = () => {
     const { span, y } = ui.s, d = anchor(), [a, b, title] = spanAt(d, span), s = stat(y, a, b), all = span === 'tum';
     return [all ? ['strip', '<div class="in"><span></span><b role="heading" aria-level="1">Tüm zamanlar</b><span></span></div>', 'strip'] : kit.strip('sgo', spanAt(step(d, span, -1), span)[2], title, spanAt(step(d, span, 1), span)[2], span === 'hafta'),
-      ['top', `<div class="in">${seg('sspan', [['hafta', '7 gün'], ['ay', '1 ay'], ['yil', '1 yıl'], ['tum', 'Tümü']], span)}</div>`, 'head'],
+      ['top', `<div class="in">${seg('sspan', [['hafta', '7 gün'], ['ay', '1 ay'], ['yil', '1 yıl'], ['tum', 'Tümü']], span, 'slim')}</div>`, 'head'],
       ['card', `<div class="in">${card(s, a, b)}</div>`], ['by', `<div class="in">${breakdown(s)}</div>`], ['trips', `<div class="in">${trips()}</div>`]];
   };
   /* Bir grubun, kategorinin ya da sütunun kayıtları. */

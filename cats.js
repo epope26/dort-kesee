@@ -93,19 +93,95 @@
     metro: 'toplu', metrobus: 'toplu', otobus: 'toplu', dolmus: 'toplu', minibus: 'toplu', vapur: 'toplu', tramvay: 'toplu', marmaray: 'toplu',
     'ek gelir': 'ekis', 'kira geliri': 'kirag', satis: 'satis', prim: 'prim', nobet: 'nobet', telif: 'serbest', 'yemek karti': 'yemekk',
   };
+  /* Günlük sözler: kategori -> o kategoriye götüren sözler. Ekli yazılışları da tanınır: 'marketten', 'faturasını'. */
+  const WORDS = {
+    kira: 'ev sahibi,ev kirası,daire kirası,dükkan kirası,ofis kirası', elektrik: 'elektrik faturası', gaz: 'doğalgaz,gaz,doğalgaz faturası,doğal gaz faturası,gaz faturası,tüpgaz', su: 'su faturası', internet: 'internet faturası,wifi,modem,fiber',
+    aidat: 'site aidatı,apartman aidatı,bina aidatı', fatura: 'faturalar', konutkredi: 'ev kredisi,mortgage', dask: 'ev sigortası,deprem sigortası',
+    tadilat: 'tadilat,tamirat,tamirci,usta,tesisatçı,elektrikçi,boyacı,badana,marangoz,çilingir,kombi,klima,nalbur,hırdavat,camcı', temizlik: 'temizlikçi,deterjan,kuru temizleme,halı yıkama',
+    esya: 'mobilya,mobilyacı,züccaciye,yatak odası,yemek odası,oturma odası,çocuk odası,halı,perde,koltuk,yatak,masa,sandalye,dolap,nevresim,yorgan,yastık,tencere,tabak,bardak,lamba,avize',
+    market: 'bakkal,süpermarket,baharatçı,kahvaltılık,mutfak alışverişi,ekmek,süt,yumurta,peynir,et,tavuk,balık,kasap,şarküteri,kuruyemiş,tekel,sigara,gıda,çikolata,damacana', manav: 'manav,pazar,semt pazarı,pazar alışverişi,sebze,meyve,domates,patates,soğan,salatalık,elma,muz,portakal,karpuz,üzüm',
+    bakim: 'berber,kuaför,saç,saç kesimi,tıraş,manikür,pedikür,epilasyon,cilt bakımı,masaj,hamam,şampuan,diş macunu',
+    restoran: 'yemek,öğle yemeği,akşam yemeği,kahvaltı,lokanta,döner,dürüm,kebap,kebapçı,pide,lahmacun,pizza,burger,hamburger,köfte,köfteci,çorba,çorbacı,tost,suşi,meyhane,balıkçı,balık ekmek,kokoreç,çiğ köfte,tantuni,mantı,ızgara,büfe,hesap,içki,bira,rakı',
+    kafe: 'kahve,türk kahvesi,çay,cafe,kafeterya,pastane,pasta,tatlı,tatlıcı,dondurma,simit,simitçi,poğaça,börek,börekçi,baklava,fırın,künefe,waffle,kahvehane', paket: 'eve yemek,yemek siparişi', yemekhane: 'yemekhane,kantin',
+    yakit: 'benzin,benzinlik,benzin istasyonu,mazot,motorin,dizel,lpg,akaryakıt,şarj,araç şarjı', toplu: 'akbil,feribot,izban,teleferik', taksi: 'taksici', otopark: 'otopark,park ücreti,park yeri,ogs,köprü,köprü geçişi,otoyol,otoban,geçiş ücreti,vale',
+    aracbakim: 'araba,araç,lastik,oto yıkama,araba yıkama,araç yıkama,yağ değişimi,oto tamir,araba tamiri,akü,oto sanayi,araç servisi,araba servisi', kasko: 'kasko,trafik sigortası,araba sigortası,oto sigorta', aracredi: 'araba kredisi,araç kredisi', mtv: 'mtv,araç muayenesi,araba muayenesi,egzoz muayenesi',
+    telefon: 'telefon faturası,cep telefonu faturası,telefon paketi,kontör,hat', uygulama: 'bulut,yazılım,alan adı,hosting,domain',
+    doktor: 'doktor,hastane,poliklinik,tahlil,kan tahlili,röntgen,ultrason,emar,fizik tedavi,psikolog,psikiyatrist,diyetisyen,ameliyat,aşı', eczane: 'ilaç,vitamin,takviye,ağrı kesici,reçete', dis: 'dişçi,diş dolgusu,diş teli,implant,kanal tedavisi,diş temizliği,diş çekimi,ortodonti',
+    gozluk: 'gözlük,gözlükçü,güneş gözlüğü,lens,optik', sagliksig: 'tamamlayıcı sağlık,özel sağlık sigortası,sağlık sigorta',
+    giyim: 'forma,kıyafet,elbise,ayakkabı,ayakkabıcı,butik,spor ayakkabı,pantolon,gömlek,tişört,mont,ceket,kazak,etek,çanta,çorap,iç çamaşırı,takım elbise,kravat,terzi,şapka,kol saati,terlik',
+    elektronik: 'telefon kılıfı,kılıf,cep telefonu,iphone,akıllı saat,bilgisayar,laptop,tablet,kulaklık,şarj aleti,kablo,televizyon,buzdolabı,çamaşır makinesi,bulaşık makinesi,süpürge,kamera,yazıcı,monitör,klavye,hoparlör', netalis: 'kargo,internet siparişi',
+    hediye: 'doğum günü hediyesi,doğum günü,anneler günü,babalar günü,sevgililer günü,düğün,nikah,sünnet,takı,kuyumcu,çeyrek,çiçek,çiçekçi', kozmetik: 'makyaj,parfüm,krem,ruj,deodorant',
+    sinema: 'tiyatro,konser bileti,maç,maç bileti,sinema bileti,müze,sergi,festival,opera,lunapark,bowling', kitap: 'dergi,gazete,roman,kitapçı,kitap fuarı', spor: 'spor salonu,gym,fitness,halı saha,yüzme,pilates,yoga,tenis,futbol,basketbol', oyun: 'playstation', hobi: 'puzzle,kamp,müzik aleti,gitar', sans: 'piyango,iddaa,loto,misli,nesine,bilyoner,kazı kazan',
+    ucak: 'uçak', otel: 'otel,pansiyon,tatil evi', otobus: 'otobüs bileti,tren,tren bileti,hızlı tren,yht', tur: 'tatil,vize,pasaport,pasaport harcı,çıkış harcı,araç kiralama,araba kiralama,rent a car',
+    okul: 'okul,okul taksiti,okul servisi,kreş,anaokulu,üniversite,harç,dershane', kurs: 'ders,özel ders,eğitim,seminer,sertifika,sürücü kursu,ehliyet', kirtasiye: 'defter,kalem,fotokopi,kırtasiyeci,kartuş,toner', sinav: 'sınav', yurt: 'yurt ücreti',
+    oda: 'odası,odası aidatı,tabip odası,meslek odası,mühendis odası,baro,birlik aidatı', kongre: 'sempozyum,konferans,çalıştay,fuar', yayinm: 'makale,mesleki kitap', malzeme: 'sarf malzemesi,demirbaş,ekipman', mesleksig: 'mesleki sorumluluk,sorumluluk sigortası',
+    cocuk: 'bebek,bebek bezi,çocuk bezi,bebek maması,mama,oyuncak', evcil: 'petshop,pet shop,kedi,köpek,kedi aşısı,köpek aşısı,kedi maması,köpek maması,kedi kumu,veteriner,kuş yemi,akvaryum', bakici: 'dadı',
+    kartucret: 'kredi kartı aidatı,kart ücreti,hesap işletim ücreti', faiz: 'faiz,gecikme faizi,gecikme zammı', havale: 'eft ücreti,transfer ücreti,işlem ücreti,komisyon', ihtiyac: 'kredi,kredi taksiti,kredi ödemesi,banka kredisi,tüketici kredisi', ogrenim: 'kyk,kyk kredisi',
+    vergi: 'vergi dairesi,gelir vergisi,kdv,stopaj,emlak vergisi,damga vergisi,muhasebeci,muhasebe,noter', ceza: 'trafik cezası,park cezası', sgk: 'sgk,bağkur,sigorta primi,sgk primi', borc: 'borç', bagis: 'sadaka,zekat,fitre,kurban,yardım',
+  };
+  const WORDS_IN = {
+    maas: 'aylık,avans', prim: 'ikramiye,bonus,teşvik', nobet: 'nöbet parası,ek ödeme,döner sermaye,ek ders,ek ders ücreti,mesai,fazla mesai', ekis: 'freelance', serbest: 'danışmanlık,proje', yemekk: 'yemek parası,yemek ücreti', kirag: 'kira,kiracı', faizg: 'faiz,kar payı,faiz geliri', yatirimg: 'temettü', satis: 'satış,ikinci el',
+    iade: 'iptal,vergi iadesi,para iadesi', geri: 'geri,borç,alacak', hediyeg: 'harçlık,takı,bayram harçlığı', burs: 'burs,yardım,destek', emekli: 'emeklilik maaşı',
+  };
   const ready = table(null), byName = { out: {}, in: {} };
   for (const c of ready.cats) byName[c.g === 'gelir' ? 'in' : 'out'][fold(c.n)] = c.id;
   const BY_PURSE = { needs: 'fatura', wants: 'netalis', culture: 'kitap', extra: 'diger' };
   /* Yazıdan kategori: kategori adı, günlük söz ya da bilinen ad; bulunamazsa null. */
-  function guess(text, side = 'out') {
+  function exact(text, side = 'out') {
     const k = fold(text), b = brandOf(text), ok = (id) => id && (ready.cat[id].g === 'gelir') === (side === 'in');
     if (!k) return null;
     return byName[side][k] || (ok(OLD[k]) && OLD[k]) || (b && ok(b.ct) && b.ct) || null;
   }
-  const fromOld = (label, name, purse) => (/^(abonelik|fatura)$/.test(fold(label)) && guess(name)) || guess(label) || guess(name) || BY_PURSE[purse] || 'diger';
-  const fromOldIncome = (name) => guess(name, 'in') || (fold(name).includes('maas') ? 'maas' : 'digerg');
+  const fromOld = (label, name, purse) => (/^(abonelik|fatura)$/.test(fold(label)) && exact(name)) || exact(label) || exact(name) || BY_PURSE[purse] || 'diger';
+  const fromOldIncome = (name) => exact(name, 'in') || (fold(name).includes('maas') ? 'maas' : 'digerg');
 
-  const api = { GROUPS, CATS, BRANDS, BANKS, MEALS, fold, brandOf, table, guess, fromOld, fromOldIncome };
+  const said = { out: new Map(), in: new Map() };
+  for (const [side, table] of [['out', WORDS], ['in', WORDS_IN]]) for (const [id, list] of Object.entries(table)) for (const w of list.split(',')) said[side].set(fold(w), id);
+  const named = (k, side) => byName[side][k] || said[side].get(k) || (OLD[k] && (ready.cat[OLD[k]].g === 'gelir') === (side === 'in') && OLD[k]) || null;
+  /* Ekler: çoğul, iyelik, hâl. Yalnızca geriye bilinen bir söz kalıyorsa ayrılır; 'ekmeğe' -> ekmek, 'kitabı' -> kitap. */
+  const TAIL = /^(?:l[ae]r)?(?:[iu]m(?:[iu]z)?|m|s?[iu])?[ny]?(?:[dt][ae]n?|l[ae]|[aeiu]|[iu]n)?$/, HARD = { g: 'k', b: 'p', d: 't' };
+  /* Ekli sanılabilecek ayrı sözler: 'takım' takı değil, 'Bursa' burs değildir. */
+  const WHOLE = /^(?:takim|hatt?a|sacma|taksim|kombine|tabaka|baron|kafein|bursa|prime|roman[iy]|rakim|hadi|hatim|hatun)/;
+  /* Ünlü uyumu: 'maç' sözü 'unu' ekini almaz, öyleyse 'macunu' maç değildir. 'festivali' gibi uymayanlar ODD'da. */
+  const ODD = /(?:festival|iptal|saat|seyahat|petrol|alkol|rol|ithal|terminal)$/, HIGH = { a: 'ı', ı: 'ı', o: 'u', u: 'u', e: 'i', i: 'i', ö: 'ü', ü: 'ü' }, VOWEL = /[aıoueiöü]/g;
+  const flat = (s) => String(s).toLocaleLowerCase('tr').normalize('NFC').replace(/[âîû]/g, (c) => FOLD[c]), SIGNED = /[ışçğüö]/;
+  const faces = new Map(), YIELD = { ç: 'c', k: 'ğ', p: 'b', t: 'd' }, dotted = (s) => s.slice(0, -1).replace(/^ı/, 'i');
+  for (const w of [...ready.cats.map((c) => c.n), ...BRANDS.map(([n]) => n), ...[WORDS, WORDS_IN].flatMap((t) => Object.values(t).flatMap((l) => l.split(',')))]) if (!faces.has(fold(w))) faces.set(fold(w), flat(w));
+  /* Türkçe işaretsiz yazılmış yazıda ('faturasi') harflerin hangisi olduğu bilinmez; o zaman yalnız a ile e ayırt edilir. */
+  function fits(stem, tail, root, signed) {
+    const last = stem.match(VOWEL)?.at(-1), next = tail.match(VOWEL)?.[0], face = faces.get(root);
+    if (signed && face && (dotted(face) !== dotted(stem) || ![face.at(-1), YIELD[face.at(-1)]].includes(stem.at(-1)))) return false; // 'dışında' diş, 'şunu' su değildir
+    if (!last || !next || ODD.test(fold(stem))) return true;
+    const low = !'ae'.includes(next), want = low ? HIGH[last] : 'aıou'.includes(last) ? 'a' : 'e';
+    return next === want || (!signed && (low ? fold(next) === fold(want) : 'iou'.includes(last)));
+  }
+  /* k sadeleşmiş söz, word yazıldığı gibisi, signed yazının Türkçe harfleri olup olmadığı. */
+  function rootOf(k, find, word = '', signed = SIGNED.test(flat(word))) {
+    if (find(k)) return { k, cut: k.length };
+    const w = flat(word), ok = (cut, root) => w.length !== k.length || fits(w.slice(0, cut), w.slice(cut), root, signed);
+    if (WHOLE.test(k)) return null;
+    for (let cut = k.length - 1; cut > 1; cut -= 1) {
+      if (cut === 2 && !/^su[ydl]/.test(k)) return null; // iki harfliden yalnız su: 'suyu', 'sudan'; Suna bir addır
+      const a = k.slice(0, cut), b = HARD[a.at(-1)] && a.slice(0, -1) + HARD[a.at(-1)];
+      if (!TAIL.test(k.slice(cut))) continue;
+      if (find(a) && ok(cut, a)) return { k: a, cut, face: faces.get(a) };
+      if (b && find(b) && ok(cut, b)) return { k: b, cut, hard: true, face: faces.get(b) };
+    }
+    return null;
+  }
+  /* Adın kendisi bilinmiyorsa içindeki sözlere bakılır: önce uzun olanlar, aynı boyda sondakiler. Türkçede asıl ad sondadır: 'kedi maması', 'telefon kılıfı'. */
+  function guess(text, side = 'out') {
+    const sure = exact(text, side), w = fold(text).split(' ').filter(Boolean), face = flat(text), as = face.split(/[^\p{L}0-9+&]+/u).filter(Boolean), known = as.length === w.length;
+    if (sure) return sure;
+    for (let i = 0; i < w.length - 1; i += 1) { const own = w[i].length > 4 && rootOf(w[i], (k) => named(k, side), known ? as[i] : '', SIGNED.test(face)); if (own && /^n?[iu]n$/.test(w[i].slice(own.cut))) { w[i] = own.k; as[i] = own.face || own.k; } } // 'arabanın muayenesi' -> araba muayenesi
+    for (let n = Math.min(3, w.length); n; n -= 1) for (let i = w.length - n; i >= 0; i -= 1) {
+      const hit = rootOf(w.slice(i, i + n).join(' '), (k) => named(k, side), known ? as.slice(i, i + n).join(' ') : '', SIGNED.test(face));
+      if (hit) return named(hit.k, side);
+    }
+    return null;
+  }
+
+  const api = { GROUPS, CATS, BRANDS, BANKS, MEALS, WORDS, WORDS_IN, SIGNED, fold, flat, fits, brandOf, table, guess, named, rootOf, fromOld, fromOldIncome };
   (root.DK ??= {}).cats = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

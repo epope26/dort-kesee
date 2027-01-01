@@ -97,6 +97,14 @@
     return { y: d.y === 'out' ? 'in' : 'out', n: rec.n || nameCat(rec.ct), a: rec.bk, f: 'm', d: d.bd, c: 1, u: 0, w: 0, once: 1, nb: 1, s: acc, ct: d.y === 'out' ? 'geri' : 'borc', nt: '', t };
   }
 
+  /* Yeni kaydın listede nasıl görüneceği: satırı ve yanına yazılacaklar. ok: eksiği yok. */
+  function preview(d, ok) {
+    const day = C.isDay(d.d) ? d.d : today(), row = (ok && plan(d, 'yeni', 0).first) || { y: kind(d), e: { ...recOf({ ...d, d: day }, 0), id: 'yeni' }, date: day };
+    if (d.reg) row.e = { ...row.e, r: 'yeni' };
+    return { row, more: [d.late && C.isDay(d.d) ? C.shortDay(d.d) : '', d.reg ? C.FREQ_NAME[d.f].toLocaleLowerCase('tr') : '', d.y === 'in' && d.split ? `${d.i} taksit` : ''].filter(Boolean) };
+  }
+  const dayWord = (d) => (d.late ? SAY[d.y].day : d.reg ? 'İlk ' + SAY[d.y].day.toLocaleLowerCase('tr') : 'Tarih');
+
   /* ---------- son adımın parçaları ---------- */
   const next = (r) => C.nextOf(r)?.date;
   const freqLine = (d) => {
@@ -130,20 +138,20 @@
     rows.push(flip('fr', pic('none', 'red'), 'Bakiyeyi etkileme', stale(p) || 'Kayıt tutulur, hesabın değişmez', d.fr));
     if (d.y === 'out' || !old) {
       const parts = a && d.split ? C.shares({ d: C.isDay(d.d) ? d.d : today(), a, i: d.i }) : [];
-      rows.push(flip('split', pic('credit', 'grey'), S.split, '', d.split) + (d.split ? `<div class="sub"><div class="swrow"><span>Kaç taksit?${parts.length ? `<small>${d.i} × ${m(parts.at(-1).amount)}, sonuncusu ${C.shortDay(parts.at(-1).date)} ${parts.at(-1).date.slice(0, 4)}</small>` : ''}</span>${stepper('inst', d.i, 'Taksit sayısı', d.i > 2, d.i < 60)}</div></div>` : ''));
+      rows.push(flip('split', pic('credit', 'grey'), S.split, d.split ? '' : 'Tutarı aylara böl', d.split) + (d.split ? `<div class="sub"><div class="swrow"><span>Kaç taksit?${parts.length ? `<small>${d.i} × ${m(parts.at(-1).amount)}, sonuncusu ${C.shortDay(parts.at(-1).date)} ${parts.at(-1).date.slice(0, 4)}</small>` : ''}</span>${stepper('inst', d.i, 'Taksit sayısı', d.i > 2, d.i < 60)}</div></div>` : ''));
     }
     return `<h3 class="over">SEÇENEKLER</h3><div class="list">${rows.join('')}</div>`;
   }
   function moreBlock(p) {
-    const { d } = p, { data } = now(), S = SAY[d.y], mv = d.y === 'mv';
-    const day = p.rule ? 'Sıradaki gün' : d.late ? S.day : d.reg ? 'İlk ' + S.day.toLocaleLowerCase('tr') : 'Tarih';
+    const { d } = p, { data } = now(), mv = d.y === 'mv';
+    const day = p.rule ? 'Sıradaki gün' : dayWord(d);
     const memo = mv ? 'n' : 'nt', label = mv ? 'Ad' : 'Not', has = tidy(d[memo]);
     return `<h3 class="over">AYRINTILAR</h3><div class="list">${dayRow('d', pic('cal', 'grey'), day, d.d)}${mv ? '' : item('trip', pic('plane', 'blue'), 'Seyahat', esc(data.trip[d.tr]?.n || 'Yok'))}${p.memo || has ? `<div class="li">${pic('memo', 'gold')}<label class="tx memo"><b>${label}</b><input id="f-${memo}" data-f="${memo}" value="${esc(d[memo])}" maxlength="120" autocomplete="off" placeholder="${mv ? 'Ev kirası payı, altın hesabı…' : 'Bir şey yaz'}"></label></div>` : item('memo', pic('memo', 'gold'), label, mv ? 'İsteğe bağlı' : 'Not ekle')}</div>`;
   }
   /* Düzeltmede ad, tutar ve hesap da buradan değişir. */
   function coreBlock(p) {
     const { d } = p, { data } = now(), acc = (id) => (id ? C.accName(data, id) : 'Seç'), a = sum(d), mv = d.y === 'mv', c = mv ? null : kit.catOf(catId(d));
-    return `<div class="list">${mv ? '' : item('goto', ic(c.i, kit.groupOf(c.id).c), tidy(d.n) || c.n, tidy(d.n) ? esc(c.n) : 'Ad ve kategori', '', 'data-v="detail"')}${item('goto', pic('cash', 'green'), a ? C.money(a, kit.cur()) : 'Her seferinde sorulur', 'Tutar', '', 'data-v="amount"')}${item('goto', badge(data.accounts[d.s]) || pic('bank', 'grey'), acc(d.s), d.y === 'in' ? 'Yattığı hesap' : 'Çıktığı hesap', '', 'data-v="acc"')}${mv ? item('goto', badge(data.accounts[d.h]) || pic('bank', 'grey'), acc(d.h), 'Girdiği hesap', '', 'data-v="to"') : ''}</div>`;
+    return `<div class="list">${mv ? '' : item('goto', kit.face(d.n, c.id), tidy(d.n) || c.n, tidy(d.n) ? esc(c.n) : 'Ad ve kategori', '', 'data-v="detail"')}${item('goto', pic('cash', 'green'), a ? C.money(a, kit.cur()) : 'Her seferinde sorulur', 'Tutar', '', 'data-v="amount"')}${item('goto', badge(data.accounts[d.s]) || pic('bank', 'grey'), acc(d.s), d.y === 'in' ? 'Yattığı hesap' : 'Çıktığı hesap', '', 'data-v="acc"')}${mv ? item('goto', badge(data.accounts[d.h]) || pic('bank', 'grey'), acc(d.h), 'Girdiği hesap', '', 'data-v="to"') : ''}</div>`;
   }
   /* Kaydedilince hesapların alacağı değer: bu kaydın etkisi eklenir, düzeltilen kaydın eskisi çıkarılır. */
   const kinds = () => once('kinds', (d) => Object.fromEntries(Object.values(d.accounts).map((a) => [a.id, { id: a.id, k: a.k }])));
@@ -224,13 +232,10 @@
       if (p.step === 'amount') return amountParts(d, 'Tutar ne kadar?', amountTips(p));
       if (p.step === 'detail') return detailParts(p);
       if (p.step === 'done') return doneParts(p);
-      const t = trouble(p) ? null : plan(d, 'yeni', 0), row = t?.first || { y: kind(d), e: { ...recOf({ ...d, d: C.isDay(d.d) ? d.d : today() }, 0), id: 'yeni' }, date: d.d };
-      if (d.reg && !p.edit) row.e = { ...row.e, r: 'yeni' };
-      const more = [d.late && C.isDay(d.d) ? C.shortDay(d.d) : '', d.reg && !p.rule ? C.FREQ_NAME[d.f].toLocaleLowerCase('tr') : '', d.y === 'in' && d.split ? `${d.i} taksit` : ''].filter(Boolean);
-      const plain = d.y !== 'mv' && !p.rule;
+      const look = isEdit(p) ? null : preview(d, !trouble(p)), plain = d.y !== 'mv' && !p.rule;
       return [
         ['top', isEdit(p) ? `<h2 class="big-t">${p.rule ? S.rule : S.edit}</h2>` : `<h2 class="big-t mid">İsteğe bağlı</h2><p class="note mid">Ek bilgi ekle ya da olduğu gibi kaydet</p>`],
-        ['prev', isEdit(p) ? '' : kit.rows([row], (r) => kit.entryRow(r, { flat: true, more }))],
+        ['prev', look ? kit.rows([look.row], (r) => kit.entryRow(r, { flat: true, more: look.more })) : ''],
         ['core', isEdit(p) ? coreBlock(p) : ''],
         ['opt', plain ? optBlock(p) : ''],
         ['more', moreBlock(p)],
@@ -307,22 +312,27 @@
   /* ---------- kaydetme ---------- */
   function save(p) {
     if (trouble(p)) return false;
-    const { d } = p, t = Date.now(), { data } = now();
+    const { d } = p, t = Date.now();
     if (p.rule) return saveRule(p, t);
     if (p.edit) return saveEdit(p, t);
-    const x = plan(d, newId(), t), y = kind(d), a = m(sum(d)), before = vals();
-    commit(x.ops, { spend: 'Harcama eklendi', income: 'Gelir eklendi', move: 'Virman eklendi', invest: 'Yatırım eklendi' }[y], true);
-    const on = x.rule && next(x.rule), when = on ? `${kit.dayMonth(on)}${kit.yearOf(on)}` : '';
-    p.done = {
-      text: d.late ? `${a} için hatırlatma kuruldu` : d.reg ? `${SAY[d.y].rule} kaydedildi` : d.split && d.y === 'in' ? `${a} ${d.i} taksitle alınacak` : { spend: `${a} harcaman eklendi`, income: `${a} gelirin eklendi`, move: `${a} aktarıldı`, invest: `${a} yatırımına eklendi` }[y],
-      note: d.late ? `${when} günü onayına düşecek.` : x.rule ? (when ? `Sıradaki: ${when}.` : '') : d.back ? `${m(C.parseAmount(d.bk))} ${SAY[d.y].due}, günü gelince sorulacak.` : '',
-      row: x.first || { y, e: { ...recOf(d, t), id: 'yeni', ...(d.reg ? { r: x.rule.id } : {}) }, date: d.d }, accs: x.first ? [d.s, d.h].filter((id) => id && data.accounts[id]) : [],
-    };
+    const x = plan(d, newId(), t), before = vals();
+    commit(x.ops, ADDED[kind(d)], true);
+    p.done = doneOf(d, x, t);
     p.hist = [];
     p.step = 'done';
     go(p);
     for (const id of p.done.accs) tally(id, before[id]);
     return false;
+  }
+  const ADDED = { spend: 'Harcama eklendi', income: 'Gelir eklendi', move: 'Virman eklendi', invest: 'Yatırım eklendi' };
+  /* Son sayfada yazılacaklar: ne eklendi, sırada ne var, hangi hesaplar değişti. x: plan() sonucu. */
+  function doneOf(d, x, t) {
+    const { data } = now(), y = kind(d), a = m(sum(d)), on = x.rule && next(x.rule), when = on ? `${kit.dayMonth(on)}${kit.yearOf(on)}` : '';
+    return {
+      text: d.late ? `${a} için hatırlatma kuruldu` : d.reg ? `${SAY[d.y].rule} kaydedildi` : d.split && d.y === 'in' ? `${a} ${d.i} taksitle alınacak` : { spend: `${a} harcaman eklendi`, income: `${a} gelirin eklendi`, move: `${a} aktarıldı`, invest: `${a} yatırımına eklendi` }[y],
+      note: d.late ? `${when} günü onayına düşecek.` : x.rule ? (when ? `Sıradaki: ${when}.` : '') : d.back ? `${m(C.parseAmount(d.bk))} ${SAY[d.y].due}, günü gelince sorulacak.` : '',
+      row: x.first || { y, e: { ...recOf(d, t), id: 'yeni', ...(d.reg ? { r: x.rule.id } : {}) }, date: d.d }, accs: x.first ? [d.s, d.h].filter((id) => id && data.accounts[id]) : [],
+    };
   }
   /* Son sayfada bakiye eski değerinden yenisine sayarak gelir. Kutuda baştan beri yeni değer yazılıdır; canlandırma yarıda kalsa da o kalır. */
   function tally(id, from) {
@@ -420,5 +430,5 @@
       show('d-flow', 'entry', { ...draftOf(y, { ...r, d: n?.date || today() }), reg: true, f: r.f, c: (r.c && C.leftCount({ ...r, z: null })) || 0, u: Boolean(r.u), w: r.w || 0 }, { step: 'extra', rule: { id: r.id, old: r } });
     },
   });
-  Object.assign(kit, { typeKey, showRaw, rawOf, PAD, amountParts, amountKey, accParts, deckAct, okParts, bigTile, today });
+  Object.assign(kit, { typeKey, showRaw, rawOf, PAD, amountParts, amountKey, accParts, deckAct, okParts, bigTile, today, entry: { blank, plan, kind, preview, dayWord, doneOf, doneParts, tally, ADDED } });
 })();
