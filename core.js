@@ -603,6 +603,50 @@
     return Object.assign(out, { cats: sorted(out.cats), groups: sorted(out.groups), perDay: out.days ? Math.round(out.total / out.days) : 0 });
   }
 
+  /* ---------- ay özeti ----------
+     Takvim ayının harcaması dallarına (gruplara), dalın içinde de yerlere ayrılmış hali. Aynı adla yazılanlar tek yerdir.
+     was: önceki ay; süren ayda onun aynı sayıdaki günü. Defter önceki ayın ilk haftasından sonra başladıysa boştur, yarım ay yanıltır.
+     often (en sık), big (en büyük) ve peak (en çok harcanan gün) düzenlilere ve eski alışverişlerin taksitlerine bakmaz; yoksa her ay kira çıkardı.
+     cash: biten ayda girenden çıkan; gelir yazılmadıysa boştur. */
+  function recap(data, key, day) {
+    const [start, end] = range(key, 1), [from, last] = range(shiftKey(key, -1), 1), s = stats(data, 'spend', start, end, day), open = day < end;
+    const same = addDays(from, daysBetween(start, day)), until = open && same < last ? same : last, whole = stats(data, 'spend', from, last, day), old = until < last ? stats(data, 'spend', from, until, day) : whole;
+    const fair = (data.list.at(-1)?.date || day) <= addDays(from, 6) && whole.count > 2, was = Object.fromEntries(old.groups.map((g) => [g.id, g.amount]));
+    const groups = new Map(), names = new Map(), days = {}, big = (a, b) => b.amount - a.amount;
+    const put = (map, id, r, more) => { let x = map.get(id); if (!x) map.set(id, (x = { id, amount: 0, count: 0, ...more })); x.amount += r.amount; x.count += 1; return x; };
+    for (const r of s.rows) {
+      const g = groupOf(data, r.e.ct), n = titleOf(data, 'spend', r.e), b = K.brandOf(n), k = K.fold(b?.sure ? b.n : n) || n, x = put(groups, g, r, { was: fair ? was[g] || 0 : null, cats: new Map(), names: new Map() }); // 'Naturel' ile 'Natural Dondurma Evi' aynı yerdir
+      put(x.cats, r.e.ct, r);
+      const at = put(x.names, k, r, { n: b?.sure ? b.n : n, ct: r.e.ct, rows: [] });
+      at.rows.push(r);
+      if (r.e.r || r.k > 1) continue;
+      if (r.e.n) put(names, k, r, { n: at.n, ct: r.e.ct });
+      days[r.date] = (days[r.date] || 0) + r.amount;
+    }
+    const free = s.rows.filter((r) => !r.e.r && !(r.k > 1)), enough = free.length > 2, often = [...names.values()].sort((a, b) => b.count - a.count || big(a, b))[0], peak = Object.entries(days).map(([d, amount]) => ({ d, amount })).sort(big);
+    return {
+      key, start, end, open, until, total: s.total, count: s.count, days: s.days, perDay: s.perDay, was: fair ? old.total : null,
+      groups: [...groups.values()].sort(big).map((g) => ({ ...g, cats: [...g.cats.values()].sort(big), names: [...g.names.values()].sort(big) })),
+      often: enough && often?.count > 1 ? often : null, big: enough ? free.reduce((a, r) => (r.amount > a.amount ? r : a)) : null, peak: enough && peak.length > 1 ? peak[0] : null, rest: s.count - free.length,
+      cash: open ? null : flowOf(data, start, end, s.total),
+    };
+  }
+  /* Ayın hesabı: toplam harcamadan yola çıkar ki özetin başındaki sayıyla tutsun; yemek kartından ve bakiyeye dokunmadan yazılanlar geri eklenir. */
+  function flowOf(data, start, end, total) {
+    const out = { income: 0, back: 0, sold: 0, spent: -total, meal: 0, free: 0, load: 0, invested: 0 }, kind = (id) => kindOf(data, id || CASH), kept = (k) => k === 'invest' || k === 'save';
+    for (const { y, e, date, amount } of data.rows) {
+      if (date < start || date > end) continue;
+      const k = kind(e.s), to = kind(e.h);
+      if (y === 'spend') { if (e.nb) out.back -= e.fr || k === 'meal' ? 0 : amount; else if (k === 'meal') out.meal += amount; else if (e.fr) out.free += amount; } else if (e.fr || k === 'meal') continue;
+      else if (y === 'income') out[e.nb ? 'back' : 'income'] += amount;
+      else if (y === 'invest') out.invested -= amount;
+      else if (kept(k)) out.sold += kept(to) || to === 'meal' ? 0 : amount;
+      else if (kept(to)) out.invested -= amount;
+      else if (to === 'meal') out.load -= amount;
+    }
+    return out.income ? { ...out, left: Object.values(out).reduce((t, v) => t + v, 0) } : null;
+  }
+
   /* ---------- hesapların tahmini ----------
      [from, to] aralığında her günün sonunda hesapların değeri. Bugüne kadar olan gün gerçek, sonrası bekleyen kayıtlardan.
      Günü geçmiş ve onaylanmamışlar yarın olacakmış gibi sayılır. pay seçilmiş kartın ekstreleri son ödeme gününde o hesaptan düşer. */
@@ -709,7 +753,7 @@
     const add = (list) => { for (const x of list) if (out.length < limit && !out.some((o) => K.fold(o.n) === K.fold(x.n))) out.push(x); };
     const cats = data.cats.cats.filter((c) => (c.g === 'gelir') === (side === 'in')).map((c) => ({ n: c.n, ct: c.id, cat: true }));
     const brands = K.BRANDS.filter(([, ct]) => (data.cats.cat[ct].g === 'gelir') === (side === 'in')).map(([n, ct]) => ({ n, ct, brand: true }));
-    for (const hit of [first, word]) { add(mine.filter(([k]) => hit(k)).map(([, v]) => v)); add(cats.filter((c) => hit(K.fold(c.n)))); add(brands.filter((b) => hit(K.fold(b.n)))); }
+    for (const hit of [first, word]) { add(mine.filter(([k]) => hit(k)).map(([, v]) => v)); add(cats.filter((c) => hit(K.fold(c.n)))); add(brands.filter((b) => hit(K.fold(b.n)) || K.also(b.n).some(hit))); }
     return out;
   }
   /* Kategoriler: en çok kullandıkların önde, kalanlar grup sırasıyla. */
@@ -833,7 +877,7 @@
     toNum, fromNum, isDay, today, addDays, addMonths, daysBetween, daysIn, weekday, shiftKey, lastOn, nextOn, domIn, periodOf, range, monthName, monthTitle, shortDay, longDay, spanText, inDays,
     parseAmount, split, money, compact, plain, net, shares, shiftDay, ahead, nextOf, lastBy, reschedule, leftCount, perMonth, perYear, occId, recordOf, docOf, read, limitsAt,
     kindOf, isMoney, known, effects, positions, values, baseFor, adjusted, cardState, walletOf, rateOf, loanState, worth, timeline, instalments, touching, upcoming, dueNow, habit,
-    budget, spare, stats, forecast, goalState, tripState, project, ownName, kindName, accName, payName, titleOf, nameOfCat, groupOf, hints, catsFor, toCsv, toIcs, fromBackup,
+    budget, spare, stats, recap, forecast, goalState, tripState, project, ownName, kindName, accName, payName, titleOf, nameOfCat, groupOf, hints, catsFor, toCsv, toIcs, fromBackup,
   };
   (root.DK ??= {}).core = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

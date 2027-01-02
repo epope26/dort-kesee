@@ -340,6 +340,18 @@ a{color:inherit;text-decoration:none}
 .box b{font-size:18px;font-weight:700;letter-spacing:-.03em;overflow-wrap:anywhere}
 .split{display:flex;gap:2px;height:23px;border-radius:12px;overflow:hidden;background:var(--sunk)}
 .split i{display:block;height:100%}
+.split.thin{height:10px;border-radius:5px;background:none}.split.thin i{min-width:3px}
+[data-mode=dark] :is(.li .meter,.split.thin) i{filter:brightness(1.35)}
+/* ay özeti: dal, içindeki yerler, yerin kayıtları */
+.monthnav{display:grid;grid-template-columns:34px 1fr 34px;align-items:center;min-height:34px;text-align:center;color:var(--muted);font-weight:600;font-size:14.5px;letter-spacing:-.012em}
+.li .v small{display:block;text-align:right;color:var(--muted);font-weight:500;font-size:13px;letter-spacing:0}
+.branch>.li>.ico{transition:transform .2s}.branch>.li[aria-expanded=true]>.ico{transform:rotate(180deg)}
+.inside{padding:0 14px 8px}.inside>.note{display:flex;flex-wrap:wrap;gap:2px 14px;padding:0 0 10px}.inside>.note b{font-weight:650;color:var(--ink);white-space:nowrap}
+.bit{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;padding:7px 0;text-align:left;border-top:1px solid var(--line)}
+.bit .tx{gap:1px}.bit .tx b{font-size:14.5px}.bit .tx small{font-size:13px}.bit .v{flex:none;font-weight:650;font-size:14.5px;letter-spacing:-.02em}
+.bit.one:not(:has(.ic)){min-height:44px;padding-left:42px}.bit.one:not(:has(.ic)) .v{font-weight:550}
+.bit.all{justify-content:center;color:var(--acc-ink);font-weight:650;font-size:14.5px}
+.rest.recap{margin-top:0;padding-right:12px}
 /* Takvimin çubuğu: beklenen gider çapraz çizgili, beklenen gelir açık renkli. */
 .split.fat{height:41px;border-radius:21px}.split .soon{opacity:.52}.split .dash{opacity:.72;background-image:repeating-linear-gradient(118deg,rgba(255,255,255,.42) 0 6px,rgba(255,255,255,0) 6px 12px)}
 

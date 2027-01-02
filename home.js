@@ -160,6 +160,8 @@
     if (kit.opening()) return '';
     const empty = bare(), last = recall('yedek');
     if (!inClaude && standalone && empty && !recall('yeni')) return row('bring', ['box', 'gold'], 'Kayıtlarını getir', "Claude'a yazdıkların gelsin", 'Getir');
+    const due = kit.recapDue();
+    if (due) return row('ozet', ['pie', 'gold'], `${C.monthName(due)} özetin hazır`, 'Harcamaların dallara ayrıldı', 'Bak');
     if (!standalone && now().data.prefs.home !== 'off') return inClaude && recall('gitti') ? row('home', ['phone', 'gold'], 'Uygulaman kuruldu mu?', 'Artık oraya yaz, burası ayrı', 'Kur') : row('home', ['phone', 'gold'], 'Ana ekranına ekle', 'Tek dokunuşla açılsın', 'Nasıl?');
     if (!inClaude && !empty && Date.now() > (recall('yedeksor') ?? Infinity)) return row('backup', ['box', 'plum'], 'Kayıtlarını yedekle', last ? `Son yedek ${kit.dayMonth(C.today(new Date(last)))}` : 'Yalnız bu telefondalar', 'Yedek al');
     return '';

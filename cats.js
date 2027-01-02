@@ -7,7 +7,8 @@
   const GROUPS = [
     ['abone', 'Abonelikler', '#7a4fd0', 'again'], ['ev', 'Konut', '#96650f', 'home'], ['market', 'Market', '#12836c', 'cart'],
     ['yemek', 'Yeme içme', '#bf4a2a', 'meal'], ['ulasim', 'Ulaşım', '#1f5fae', 'car'], ['saglik', 'Sağlık', '#bd2f5b', 'heart'],
-    ['alis', 'Alışveriş', '#a63f94', 'bag'], ['eglence', 'Eğlence ve kültür', '#a8560c', 'ticket'], ['seyahat', 'Seyahat', '#22799a', 'plane'],
+    ['alis', 'Alışveriş', '#a63f94', 'bag'], ['giyim', 'Giyim', '#6a3d8b', 'shirt'], ['kozmetik', 'Kozmetik ve bakım', '#d6247f', 'lips'],
+    ['eglence', 'Eğlence ve kültür', '#a8560c', 'ticket'], ['tatil', 'Tatil', '#1b3d9e', 'palm'], ['seyahat', 'Seyahat', '#22799a', 'plane'],
     ['egitim', 'Eğitim', '#4a63c7', 'cap'], ['meslek', 'Meslek', '#3f5a6b', 'case'], ['aile', 'Aile', '#557d24', 'baby'],
     ['banka', 'Banka ve vergi', '#8f2f2f', 'bank'], ['diger', 'Diğer', '#5c6b75', 'box'], ['gelir', 'Gelir', '#1d7a41', 'cash'],
   ];
@@ -15,15 +16,18 @@
   const CATS = {
     ev: [['kira', 'Kira', 'home'], ['elektrik', 'Elektrik', 'bolt'], ['gaz', 'Doğal gaz', 'flame'], ['su', 'Su', 'drop'], ['internet', 'İnternet', 'wifi'], ['aidat', 'Aidat', 'doc'],
       ['fatura', 'Diğer fatura', 'doc'], ['konutkredi', 'Konut kredisi', 'bank'], ['dask', 'Konut sigortası', 'shield'], ['tadilat', 'Tamir ve tadilat', 'tool'], ['esya', 'Ev eşyası', 'sofa'], ['temizlik', 'Temizlik', 'spray']],
-    market: [['market', 'Market', 'cart'], ['manav', 'Manav ve pazar', 'apple'], ['bakim', 'Kişisel bakım', 'spark']],
-    yemek: [['restoran', 'Restoran', 'meal'], ['kafe', 'Kafe', 'cup'], ['paket', 'Paket servis', 'scooter'], ['yemekhane', 'İş yemeği', 'tray']],
+    market: [['market', 'Market', 'cart'], ['manav', 'Manav ve pazar', 'apple']],
+    yemek: [['restoran', 'Restoran', 'meal'], ['kafe', 'Kafe', 'cup'], ['pastane', 'Pastane ve dondurma', 'cone'], ['paket', 'Paket servis', 'scooter'], ['yemekhane', 'İş yemeği', 'tray']],
     ulasim: [['yakit', 'Yakıt', 'fuel'], ['toplu', 'Toplu taşıma', 'bus'], ['taksi', 'Taksi', 'car'], ['otopark', 'Otopark ve HGS', 'park'], ['aracbakim', 'Araç bakımı', 'tool'],
       ['kasko', 'Araç sigortası', 'shield'], ['aracredi', 'Taşıt kredisi', 'car'], ['mtv', 'MTV ve muayene', 'doc']],
     abone: [['telefon', 'Telefon hattı', 'phone'], ['yayin', 'Dizi, film, video', 'play'], ['muzik', 'Müzik', 'note'], ['uygulama', 'Uygulama ve bulut', 'cloud'], ['yapayzeka', 'Yapay zekâ', 'spark'], ['uyelik', 'Üyelik', 'star']],
     saglik: [['doktor', 'Muayene', 'steth'], ['eczane', 'Eczane', 'pill'], ['dis', 'Diş', 'tooth'], ['gozluk', 'Gözlük ve lens', 'glasses'], ['sagliksig', 'Sağlık sigortası', 'shield']],
-    alis: [['giyim', 'Giyim', 'shirt'], ['elektronik', 'Elektronik', 'laptop'], ['netalis', 'İnternet alışverişi', 'bag'], ['hediye', 'Hediye', 'gift'], ['kozmetik', 'Kozmetik', 'spray']],
+    alis: [['elektronik', 'Elektronik', 'laptop'], ['netalis', 'İnternet alışverişi', 'bag'], ['hediye', 'Hediye', 'gift']],
+    giyim: [['giyim', 'Giyim', 'shirt'], ['ayakkabi', 'Ayakkabı ve çanta', 'shoe']],
+    kozmetik: [['kozmetik', 'Kozmetik', 'lips'], ['bakim', 'Kişisel bakım', 'spark']],
     eglence: [['sinema', 'Sinema ve konser', 'ticket'], ['kitap', 'Kitap', 'book'], ['spor', 'Spor', 'gym'], ['oyun', 'Oyun', 'game'], ['hobi', 'Hobi', 'brush'], ['sans', 'Şans oyunu', 'dice']],
-    seyahat: [['ucak', 'Uçak bileti', 'plane'], ['otel', 'Konaklama', 'bed'], ['otobus', 'Otobüs ve tren', 'bus'], ['tur', 'Tur ve gezi', 'map']],
+    tatil: [['tatil', 'Tatil', 'palm'], ['otel', 'Konaklama', 'bed'], ['tur', 'Tur ve gezi', 'map']],
+    seyahat: [['seyahat', 'Seyahat', 'globe'], ['ucak', 'Uçak bileti', 'plane'], ['otobus', 'Otobüs ve tren', 'bus'], ['arackira', 'Araç kiralama', 'car'], ['vize', 'Vize ve pasaport', 'doc']],
     egitim: [['okul', 'Okul ücreti', 'cap'], ['kurs', 'Kurs', 'board'], ['kirtasiye', 'Kırtasiye', 'pen'], ['sinav', 'Sınav ücreti', 'doc'], ['yurt', 'Yurt', 'bed']],
     meslek: [['oda', 'Oda aidatı', 'star'], ['kongre', 'Kongre', 'mic'], ['yayinm', 'Mesleki yayın', 'book'], ['malzeme', 'Malzeme', 'box'], ['mesleksig', 'Meslek sigortası', 'shield']],
     aile: [['cocuk', 'Çocuk', 'baby'], ['evcil', 'Evcil hayvan', 'paw'], ['harclik', 'Harçlık', 'cash'], ['bakici', 'Bakıcı', 'heart']],
@@ -43,20 +47,27 @@
     ['Vodafone', 'telefon'], ['Turkcell', 'telefon'], ['Türk Telekom', 'telefon'], ['Superonline', 'internet'], ['TurkNet', 'internet'], ['D-Smart', 'yayin'], ['Digiturk', 'yayin'], ['TV+', 'yayin'], ['beIN CONNECT', 'yayin'], ['Tivibu', 'yayin'], ['puhutv', 'yayin'],
     ['Migros', 'market'], ['BİM', 'market'], ['A101', 'market'], ['ŞOK', 'market'], ['CarrefourSA', 'market'], ['File', 'market'], ['Metro Market', 'market'], ['Getir', 'market'], ['Macrocenter', 'market'], ['Tarım Kredi', 'market'], ['Bizim Toptan', 'market'], ['Özdilek', 'market'],
     ['Yemeksepeti', 'paket'], ['Trendyol Yemek', 'paket'], ['Trendyol Go', 'paket'], ['Tıkla Gelsin', 'paket'], ['Getir Yemek', 'paket'], ['Uber Eats', 'paket'],
-    ['Starbucks', 'kafe'], ['Kahve Dünyası', 'kafe'], ['Espressolab', 'kafe'], ['Simit Sarayı', 'kafe'], ['Mado', 'kafe'], ["Gloria Jean's", 'kafe'], ['Caffè Nero', 'kafe'], ['Coffy', 'kafe'],
+    ['Starbucks', 'kafe'], ['Kahve Dünyası', 'kafe'], ['Espressolab', 'kafe'], ['Simit Sarayı', 'kafe'], ["Gloria Jean's", 'kafe'], ['Caffè Nero', 'kafe'], ['Coffy', 'kafe'],
+    ['Mado', 'pastane'], ['Özsüt', 'pastane'], ['Karaköy Güllüoğlu', 'pastane'], ['Bolulu Hasan Usta', 'pastane'], ['Natural Dondurma Evi', 'pastane'], ['Liva Pastanesi', 'pastane'], ['Pelit Pastanesi', 'pastane'], ['Krispy Kreme', 'pastane'],
     ["McDonald's", 'restoran'], ['Burger King', 'restoran'], ["Domino's", 'restoran'], ['Köfteci Yusuf', 'restoran'], ['Popeyes', 'restoran'], ['KFC', 'restoran'],
     ['Trendyol', 'netalis'], ['Hepsiburada', 'netalis'], ['Amazon', 'netalis'], ['n11', 'netalis'], ['PttAVM', 'netalis'], ['Temu', 'netalis'], ['AliExpress', 'netalis'], ['Sahibinden', 'netalis'],
-    ['LC Waikiki', 'giyim'], ['Zara', 'giyim'], ['H&M', 'giyim'], ['DeFacto', 'giyim'], ['Mavi', 'giyim'], ['Koton', 'giyim'], ['Boyner', 'giyim'], ['Penti', 'giyim'], ['FLO', 'giyim'], ['Beymen', 'giyim'], ['Vakko', 'giyim'], ['İpekyol', 'giyim'], ['Decathlon', 'spor'], ['Nike', 'giyim'], ['Adidas', 'giyim'], ['Puma', 'giyim'],
+    ['LC Waikiki', 'giyim'], ['Zara', 'giyim'], ['H&M', 'giyim'], ['DeFacto', 'giyim'], ['Mavi', 'giyim'], ['Koton', 'giyim'], ['Boyner', 'giyim'], ['Penti', 'giyim'], ['FLO', 'ayakkabi'], ['Beymen', 'giyim'], ['Vakko', 'giyim'], ['İpekyol', 'giyim'], ['Decathlon', 'spor'], ['Nike', 'giyim'], ['Adidas', 'giyim'], ['Puma', 'giyim'],
     ['MediaMarkt', 'elektronik'], ['Teknosa', 'elektronik'], ['Vatan Bilgisayar', 'elektronik'], ['Samsung', 'elektronik'], ['Xiaomi', 'elektronik'], ['IKEA', 'esya'], ['Karaca', 'esya'], ['Madame Coco', 'esya'], ['Evidea', 'esya'], ['Vivense', 'esya'], ['Bellona', 'esya'], ['İstikbal', 'esya'], ['Arçelik', 'elektronik'], ['Beko', 'elektronik'], ['Vestel', 'elektronik'], ['Koçtaş', 'tadilat'], ['Bauhaus', 'tadilat'], ['English Home', 'esya'],
     ['Watsons', 'kozmetik'], ['Gratis', 'kozmetik'], ['Rossmann', 'kozmetik'], ['Sephora', 'kozmetik'], ['EVE Shop', 'kozmetik'], ['Çiçeksepeti', 'hediye'], ['ebebek', 'cocuk'], ['Toyzz Shop', 'cocuk'], ['Petlebi', 'evcil'], ['Temizmama', 'evcil'], ['Kolaymama', 'evcil'],
     ['Shell', 'yakit'], ['Opet', 'yakit'], ['Petrol Ofisi', 'yakit'], ['BP', 'yakit'], ['TotalEnergies', 'yakit'], ['Aytemiz', 'yakit'], ['ZES', 'yakit'], ['Trugo', 'yakit'], ['Eşarj', 'yakit'],
     ['İstanbulkart', 'toplu'], ['İzmirim Kart', 'toplu'], ['Başkentkart', 'toplu'], ['Metro İstanbul', 'toplu'], ['Havaist', 'toplu'], ['BiTaksi', 'taksi'], ['Uber', 'taksi'], ['Martı', 'toplu'], ['HGS', 'otopark'], ['İSPARK', 'otopark'],
-    ['Türk Hava Yolları', 'ucak'], ['Pegasus', 'ucak'], ['AJet', 'ucak'], ['SunExpress', 'ucak'], ['Enuygun', 'ucak'], ['Obilet', 'otobus'], ['TCDD', 'otobus'], ['Kamil Koç', 'otobus'], ['Pamukkale Turizm', 'otobus'], ['Metro Turizm', 'otobus'], ['Booking', 'otel'], ['Airbnb', 'otel'], ['Hilton', 'otel'], ['Marriott', 'otel'], ['Tripadvisor', 'tur'], ['Etstur', 'tur'], ['Jolly', 'tur'], ['Tatilsepeti', 'tur'], ['Setur', 'tur'], ['Tatilbudur', 'tur'], ['Avis', 'tur'], ['Garenta', 'tur'], ['Enterprise', 'tur'], ['Yolcu360', 'tur'], ['TikTak', 'tur'],
+    ['Türk Hava Yolları', 'ucak'], ['Pegasus', 'ucak'], ['AJet', 'ucak'], ['SunExpress', 'ucak'], ['Enuygun', 'ucak'], ['Obilet', 'otobus'], ['TCDD', 'otobus'], ['Kamil Koç', 'otobus'], ['Pamukkale Turizm', 'otobus'], ['Metro Turizm', 'otobus'], ['Booking', 'otel'], ['Airbnb', 'otel'], ['Hilton', 'otel'], ['Marriott', 'otel'], ['Tripadvisor', 'tur'], ['Etstur', 'tur'], ['Jolly', 'tur'], ['Tatilsepeti', 'tur'], ['Setur', 'tur'], ['Tatilbudur', 'tur'], ['Avis', 'arackira'], ['Garenta', 'arackira'], ['Enterprise', 'arackira'], ['Yolcu360', 'arackira'], ['TikTak', 'arackira'],
     ['D&R', 'kitap'], ['Kitapyurdu', 'kitap'], ['İdefix', 'kitap'], ['BKM Kitap', 'kitap'], ['Nadir Kitap', 'kitap'], ['Storytel', 'kitap'], ['Audible', 'kitap'], ['Biletix', 'sinema'], ['Passo', 'sinema'], ['Biletinial', 'sinema'], ['Cineverse', 'sinema'], ['Steam', 'oyun'], ['PlayStation Plus', 'oyun'], ['Xbox Game Pass', 'oyun'], ['Epic Games', 'oyun'], ['Nintendo', 'oyun'], ['Roblox', 'oyun'], ['Riot Games', 'oyun'],
     ['MACFit', 'spor'], ['Strava', 'spor'], ['Multinet', 'yemekk'], ['Pluxee', 'yemekk'], ['Edenred', 'yemekk'], ['Setcard', 'yemekk'], ['Metropol', 'yemekk'], ['TokenFlex', 'yemekk'],
     ['İGDAŞ', 'gaz'], ['İSKİ', 'su'], ['İZSU', 'su'], ['Enerjisa', 'elektrik'], ['CK Enerji', 'elektrik'], ['Gediz Elektrik', 'elektrik'], ['Aydem', 'elektrik'], ['Aksa Doğalgaz', 'gaz'], ['İzmirgaz', 'gaz'],
     ['Udemy', 'kurs'], ['Coursera', 'kurs'], ['Duolingo', 'kurs'], ['Skillshare', 'kurs'], ['UpToDate', 'yayinm'], ['Milli Piyango', 'sans'], ['Kızılay', 'bagis'],
   ];
+  /* Aynı yerin başka söylenişi ya da yazılışı. Başında = olan günlük bir sözdür, yalnız adın tamamı buysa o yer sayılır: 'naturel' dondurmacıdır, 'naturel zeytinyağı' değildir. */
+  const ALSO = {
+    'Natural Dondurma Evi': 'naturel dondurma evi,natural dondurma,naturel dondurma,natural dondurmacı,naturel dondurmacı,=natural,=naturel', 'Krispy Kreme': 'crispy cream,krispi krem',
+    "McDonald's": 'mcdonalds,mc donalds', "Domino's": 'dominos', "Gloria Jean's": 'gloria jeans', 'Burger King': 'burgerking', Yemeksepeti: 'yemek sepeti', Hepsiburada: 'hepsi burada', Çiçeksepeti: 'çiçek sepeti', Kitapyurdu: 'kitap yurdu',
+    CarrefourSA: 'carrefour', MediaMarkt: 'media markt', 'LC Waikiki': 'lcw', 'Türk Hava Yolları': 'thy,türk havayolları',
+  };
   /* Hesap açarken önerilen adlar: [ad, kart rengi]. */
   const BANKS = [['Ziraat Bankası', 2], ['İş Bankası', 3], ['Garanti BBVA', 1], ['Akbank', 2], ['Yapı Kredi', 3], ['Halkbank', 9], ['VakıfBank', 4], ['QNB', 6], ['DenizBank', 3], ['TEB', 1], ['Enpara', 0], ['Kuveyt Türk', 1], ['Türkiye Finans', 9], ['Albaraka', 5], ['ING', 4], ['Papara', 8], ['Şekerbank', 9], ['Fibabanka', 3], ['HSBC', 2], ['Ziraat Katılım', 2], ['Odeabank', 4], ['Tosla', 2], ['Param', 8], ['Vakıf Katılım', 3], ['Emlak Katılım', 5], ['Anadolubank', 3], ['Burgan Bank', 0], ['N Kolay', 3], ['Hayat Finans', 9], ['getirfinans', 8], ['Paycell', 3], ['ininal', 0]];
   const MEALS = [['Multinet', 8], ['Pluxee', 9], ['Edenred', 2], ['Setcard', 4], ['Metropol', 3], ['TokenFlex', 1]];
@@ -64,15 +75,15 @@
   /* Aramada büyük küçük harf ve Türkçe işaretler fark etmesin: 'İCloud', 'icloud' ve 'Icloud' aynıdır. */
   const FOLD = { ı: 'i', ş: 's', ç: 'c', ğ: 'g', ü: 'u', ö: 'o', â: 'a', î: 'i', û: 'u', é: 'e' };
   const fold = (s) => String(s ?? '').toLocaleLowerCase('tr').replace(/[ışçğüöâîûé]/g, (c) => FOLD[c]).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9+&]+/g, ' ').trim();
-  const brandKeys = BRANDS.map(([n]) => fold(n));
-  /* Adın kendisi ya da başı bilinen bir adsa onu verir: 'YouTube' -> YouTube Premium. */
+  const also = (n) => (ALSO[n] || '').split(',').filter(Boolean).map(fold), brandAt = new Map(), faceOf = BRANDS.map((b) => [fold(b[0]), b, true]); // true: adın kendisi
+  for (const [k, b] of faceOf) brandAt.set(k, [b]);
+  for (const b of BRANDS) for (const w of (ALSO[b[0]] || '').split(',').filter(Boolean)) { brandAt.set(fold(w), [b, w[0] === '=']); if (w[0] !== '=') faceOf.push([fold(w), b]); }
+  /* Adın kendisi ya da başı bilinen bir adsa onu verir: 'YouTube' -> YouTube Premium. sure: yazılan o yerin adının tamamı; common: ama aynı zamanda günlük bir söz. */
   function brandOf(name) {
     const k = fold(name);
     if (k.length < 2) return null;
-    let i = brandKeys.indexOf(k);
-    if (i < 0) i = brandKeys.findIndex((b) => k.startsWith(b + ' '));
-    if (i < 0 && k.length > 3) i = brandKeys.findIndex((b) => b.startsWith(k + ' '));
-    return i < 0 ? null : { n: BRANDS[i][0], ct: BRANDS[i][1] };
+    const [whole, common] = brandAt.get(k) || [], b = whole || (faceOf.find(([f]) => k.startsWith(f + ' ')) || (k.length > 3 && faceOf.find(([f, , own]) => own && f.startsWith(k + ' '))) || [])[1];
+    return b ? { n: b[0], ct: b[1], sure: Boolean(whole), common: Boolean(common) } : null;
   }
 
   /* Hazır olanlarla kullanıcının ekledikleri tek tabloda: groups, cats (sıralı) ve kimlikten bulmak için group, cat. */
@@ -101,18 +112,20 @@
     esya: 'mobilya,mobilyacı,züccaciye,yatak odası,yemek odası,oturma odası,çocuk odası,halı,perde,koltuk,yatak,masa,sandalye,dolap,nevresim,yorgan,yastık,tencere,tabak,bardak,lamba,avize',
     market: 'bakkal,süpermarket,baharatçı,kahvaltılık,mutfak alışverişi,ekmek,süt,yumurta,peynir,et,tavuk,balık,kasap,şarküteri,kuruyemiş,tekel,sigara,gıda,çikolata,damacana', manav: 'manav,pazar,semt pazarı,pazar alışverişi,sebze,meyve,domates,patates,soğan,salatalık,elma,muz,portakal,karpuz,üzüm',
     bakim: 'berber,kuaför,saç,saç kesimi,tıraş,manikür,pedikür,epilasyon,cilt bakımı,masaj,hamam,şampuan,diş macunu',
-    restoran: 'yemek,öğle yemeği,akşam yemeği,kahvaltı,lokanta,döner,dürüm,kebap,kebapçı,pide,lahmacun,pizza,burger,hamburger,köfte,köfteci,çorba,çorbacı,tost,suşi,meyhane,balıkçı,balık ekmek,kokoreç,çiğ köfte,tantuni,mantı,ızgara,büfe,hesap,içki,bira,rakı',
-    kafe: 'kahve,türk kahvesi,çay,cafe,kafeterya,pastane,pasta,tatlı,tatlıcı,dondurma,simit,simitçi,poğaça,börek,börekçi,baklava,fırın,künefe,waffle,kahvehane', paket: 'eve yemek,yemek siparişi', yemekhane: 'yemekhane,kantin',
+    restoran: 'yemek,yeme içme,yeme içmeler,öğle yemeği,akşam yemeği,kahvaltı,lokanta,döner,dürüm,kebap,kebapçı,pide,lahmacun,pizza,burger,hamburger,köfte,köfteci,çorba,çorbacı,tost,suşi,meyhane,balıkçı,balık ekmek,kokoreç,çiğ köfte,tantuni,mantı,ızgara,büfe,hesap,içki,bira,rakı',
+    kafe: 'kahve,türk kahvesi,çay,cafe,kafeterya,simit,simitçi,poğaça,börek,börekçi,fırın,kahvehane',
+    pastane: 'pastane,pastaneci,pasta,doğum günü pastası,kurabiye,tatlı,tatlıcı,dondurma,dondurmacı,baklava,baklavacı,künefe,waffle,sütlaç,lokum,güllüoğlu', paket: 'eve yemek,yemek siparişi', yemekhane: 'yemekhane,kantin',
     yakit: 'benzin,benzinlik,benzin istasyonu,mazot,motorin,dizel,lpg,akaryakıt,şarj,araç şarjı', toplu: 'akbil,feribot,izban,teleferik', taksi: 'taksici', otopark: 'otopark,park ücreti,park yeri,ogs,köprü,köprü geçişi,otoyol,otoban,geçiş ücreti,vale',
     aracbakim: 'araba,araç,lastik,oto yıkama,araba yıkama,araç yıkama,yağ değişimi,oto tamir,araba tamiri,akü,oto sanayi,araç servisi,araba servisi', kasko: 'kasko,trafik sigortası,araba sigortası,oto sigorta', aracredi: 'araba kredisi,araç kredisi', mtv: 'mtv,araç muayenesi,araba muayenesi,egzoz muayenesi',
     telefon: 'telefon faturası,cep telefonu faturası,telefon paketi,kontör,hat', uygulama: 'bulut,yazılım,alan adı,hosting,domain',
     doktor: 'doktor,hastane,poliklinik,tahlil,kan tahlili,röntgen,ultrason,emar,fizik tedavi,psikolog,psikiyatrist,diyetisyen,ameliyat,aşı', eczane: 'ilaç,vitamin,takviye,ağrı kesici,reçete', dis: 'dişçi,diş dolgusu,diş teli,implant,kanal tedavisi,diş temizliği,diş çekimi,ortodonti',
     gozluk: 'gözlük,gözlükçü,güneş gözlüğü,lens,optik', sagliksig: 'tamamlayıcı sağlık,özel sağlık sigortası,sağlık sigorta',
-    giyim: 'forma,kıyafet,elbise,ayakkabı,ayakkabıcı,butik,spor ayakkabı,pantolon,gömlek,tişört,mont,ceket,kazak,etek,çanta,çorap,iç çamaşırı,takım elbise,kravat,terzi,şapka,kol saati,terlik',
+    giyim: 'forma,kıyafet,elbise,butik,pantolon,gömlek,tişört,mont,ceket,kazak,etek,çorap,iç çamaşırı,takım elbise,kravat,terzi,şapka,kol saati,mayo,bikini,pijama,eşofman', ayakkabi: 'ayakkabı,ayakkabıcı,spor ayakkabı,çanta,sırt çantası,okul çantası,terlik,sandalet,çizme,valiz,bavul',
     elektronik: 'telefon kılıfı,kılıf,cep telefonu,iphone,akıllı saat,bilgisayar,laptop,tablet,kulaklık,şarj aleti,kablo,televizyon,buzdolabı,çamaşır makinesi,bulaşık makinesi,süpürge,kamera,yazıcı,monitör,klavye,hoparlör', netalis: 'kargo,internet siparişi',
-    hediye: 'doğum günü hediyesi,doğum günü,anneler günü,babalar günü,sevgililer günü,düğün,nikah,sünnet,takı,kuyumcu,çeyrek,çiçek,çiçekçi', kozmetik: 'makyaj,parfüm,krem,ruj,deodorant',
+    hediye: 'hediyelik,hediyelik eşya,doğum günü hediyesi,doğum günü,anneler günü,babalar günü,sevgililer günü,düğün,nikah,sünnet,takı,kuyumcu,çeyrek,çiçek,çiçekçi', kozmetik: 'makyaj,makyaj malzemesi,parfüm,krem,güneş kremi,ruj,oje,rimel,maskara,fondöten,deodorant,kolonya',
     sinema: 'tiyatro,konser bileti,maç,maç bileti,sinema bileti,müze,sergi,festival,opera,lunapark,bowling', kitap: 'dergi,gazete,roman,kitapçı,kitap fuarı', spor: 'spor salonu,gym,fitness,halı saha,yüzme,pilates,yoga,tenis,futbol,basketbol', oyun: 'playstation', hobi: 'puzzle,kamp,müzik aleti,gitar', sans: 'piyango,iddaa,loto,misli,nesine,bilyoner,kazı kazan',
-    ucak: 'uçak', otel: 'otel,pansiyon,tatil evi', otobus: 'otobüs bileti,tren,tren bileti,hızlı tren,yht', tur: 'tatil,vize,pasaport,pasaport harcı,çıkış harcı,araç kiralama,araba kiralama,rent a car',
+    seyahat: 'yolculuk,yol masrafı', ucak: 'uçak', otobus: 'otobüs bileti,tren,tren bileti,hızlı tren,yht', arackira: 'araba kiralama,oto kiralama,kiralık araba,kiralık araç,rent a car', vize: 'vize,pasaport,pasaport harcı,çıkış harcı',
+    tatil: 'tatil köyü,balayı,plaj,şezlong', otel: 'otel,pansiyon,tatil evi,bungalov,hostel', tur: 'turu,tekne turu,günübirlik tur',
     okul: 'okul,okul taksiti,okul servisi,kreş,anaokulu,üniversite,harç,dershane', kurs: 'ders,özel ders,eğitim,seminer,sertifika,sürücü kursu,ehliyet', kirtasiye: 'defter,kalem,fotokopi,kırtasiyeci,kartuş,toner', sinav: 'sınav', yurt: 'yurt ücreti',
     oda: 'odası,odası aidatı,tabip odası,meslek odası,mühendis odası,baro,birlik aidatı', kongre: 'sempozyum,konferans,çalıştay,fuar', yayinm: 'makale,mesleki kitap', malzeme: 'sarf malzemesi,demirbaş,ekipman', mesleksig: 'mesleki sorumluluk,sorumluluk sigortası',
     cocuk: 'bebek,bebek bezi,çocuk bezi,bebek maması,mama,oyuncak', evcil: 'petshop,pet shop,kedi,köpek,kedi aşısı,köpek aşısı,kedi maması,köpek maması,kedi kumu,veteriner,kuş yemi,akvaryum', bakici: 'dadı',
@@ -181,7 +194,7 @@
     return null;
   }
 
-  const api = { GROUPS, CATS, BRANDS, BANKS, MEALS, WORDS, WORDS_IN, SIGNED, fold, flat, fits, brandOf, table, guess, named, rootOf, fromOld, fromOldIncome };
+  const api = { GROUPS, CATS, BRANDS, BANKS, MEALS, WORDS, WORDS_IN, SIGNED, fold, flat, fits, brandOf, also, table, guess, named, rootOf, fromOld, fromOldIncome };
   (root.DK ??= {}).cats = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

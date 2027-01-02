@@ -53,11 +53,13 @@
     paw: '<path d="M12 12c-2.500 0-5 2.500-5 5 0 1.700 1.300 2.500 2.600 2.200 1.600-.4 3.200-.4 4.800 0 1.300.3 2.600-.5 2.600-2.200 0-2.500-2.500-5-5-5z"/><path stroke-width="3.400" d="M5 11.500h.01M9 7h.01M15 7h.01M19 11.500h.01"/>', credit: '<rect x="3" y="5.500" width="18" height="13" rx="2.500"/><path d="M3 10h18M6.800 14.800h3.500"/>',
     percent: '<path d="M18 6L6 18"/><circle cx="7.500" cy="7.500" r="2.300"/><circle cx="16.500" cy="16.500" r="2.300"/>', warn: '<path d="M12 4L2.800 20h18.400zM12 10v4.500M12 17.300v.01"/>', people: '<circle cx="9" cy="8.500" r="3.300"/><path d="M3 19.500c.3-3.500 2.700-5.500 6-5.500s5.700 2 6 5.500M15.500 5.500a3.200 3.200 0 010 6M17 14.300c2.300.5 3.800 2.300 4 5.200"/>',
     clock: '<circle cx="12" cy="12" r="8"/><path d="M12 7.500V12l3 2"/>', grow: '<path d="M12 21v-9"/><path d="M12 13C12 8.500 9 6 4.500 6 4.500 10.500 7.500 13 12 13z"/><path d="M12 10.500c0-4 2.700-6.500 7.500-6.500 0 4.500-3 6.500-7.500 6.500z"/>', tag: '<path d="M12.500 4H20v7.500L11.500 20 4 12.500zM16 8h.01"/>', undo: '<path d="M9 5L4.500 9.500 9 14M4.500 9.500H14a5 5 0 010 10H9"/>',
-    flag: '<path d="M6 21V4.500c4-2 7 2 12 0v9c-5 2-8-2-12 0"/>',
+    flag: '<path d="M6 21V4.500c4-2 7 2 12 0v9c-5 2-8-2-12 0"/>', cone: '<path d="M6.800 11.200c-1-.6-1.300-2.700.8-3.400C7.800 5.300 9.700 3.500 12 3.500s4.200 1.800 4.400 4.300c2.100.7 1.800 2.800.8 3.400zM7.700 11.200L12 20.800l4.300-9.600M9.800 15.800l4.200-4.600"/>',
+    palm: '<path d="M11.500 20.500c-.2-4.300.2-7.800 1.300-10.900M6.500 20.500h11M12.800 9.600C11 6.700 7.300 6.200 4.800 9c2.800-.6 4.400 0 5.600 1.900M12.800 9.600C13 6.300 10.700 4 7.500 4.300M12.800 9.600c1.800-2.900 5.500-3.400 8-.6-2.800-.6-4.400 0-5.600 1.900M12.800 9.600c-.2-3.300 2.100-5.600 5.300-5.300"/>',
+    shoe: '<path d="M4 6.500c2.600 1.300 5.300 1.100 7-.5 1.100 2.700 3.100 4.700 6.200 5.300 2.200.4 3.300 1.400 3.300 3.200v3h-17v-9zM3.500 14.500h17M12.300 9.900l1.700-1.200M14.400 11.500l1.400-1.300"/>', lips: '<path d="M8.300 20.500h7.400v-6.800H8.300zM9.700 13.700V10h4.600v3.700M10.300 10V6.700c0-1 .6-1.600 1.500-2.200l1.900-1.200V10"/>',
   };
   const icon = (name) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${LINE[name] || LINE.box}</svg>`;
   /* Kullanıcının kendi kategorisi için seçebileceği simgeler. */
-  const PICKS = 'box home cart meal cup car fuel bus plane bed heart steth pill tooth paw baby bag shirt gift laptop phone play note book cap case tool spray gym game ticket brush star cash credit bank percent shield doc bolt drop flame wifi people clock tag flag'.split(' ');
+  const PICKS = 'box home cart meal cup cone car fuel bus plane palm bed heart steth pill tooth paw baby bag shirt shoe lips gift laptop phone play note book cap case tool spray gym game ticket brush star cash credit bank percent shield doc bolt drop flame wifi people clock tag flag'.split(' ');
 
   /* ---------- kese ---------- */
   const BODY = 'M41 40C27 46 8 62 8 86C8 106 26 116 50 116C74 116 92 106 92 86C92 62 73 46 59 40Z';

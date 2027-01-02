@@ -266,7 +266,7 @@
     });
     sw.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
   }
-  kit.version = 8;
+  kit.version = 9;
   /* Kendi adresinde: ana ekrana kurulabilir ve bağlantısız açılır. */
   if (!inClaude && /^https?:$/.test(location.protocol)) {
     if (!kit.place.ios) document.head.insertAdjacentHTML('beforeend', '<link rel="manifest" href="manifest.webmanifest">'); // iPhone'da simge sayfanın o anki adresiyle açılsın (home.js)

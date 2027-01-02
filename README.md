@@ -6,6 +6,8 @@ Uygulama: <https://epope26.github.io/dort-kesee/>
 
 Kayıtlar adım adım ya da **Söyle** düğmesiyle tek cümlede yazılır: "Dün market 450 lira, nakit". Cümle telefonun içinde kurallarla çözülür (`say.js`); uygulama mikrofonu dinlemez, sesi yazıya telefonun kendi klavyesi çevirir.
 
+Ay sonunda **ay özeti** çıkar: harcamalar yeme içme, market, giyim, kozmetik, tatil, seyahat gibi dallara ayrılır, dalın içinde yer yer gösterilir ve önceki ayla karşılaştırılır. İstatistik'ten her an bakılabilir.
+
 ## Ana ekrana ekleme
 
 - **iPhone:** sayfayı Safari'de aç, Paylaş'a dokun, "Ana Ekrana Ekle"yi seç, "Ekle"ye dokun.
@@ -28,7 +30,7 @@ Bankaların, yemek kartlarının, aboneliklerin ve mağazaların işaretleri yaz
 İki tür işaret vardır:
 
 - **Resmî simgeler:** kuruluşların mağaza sayfalarındaki uygulama simgeleri ile kendi sitelerindeki simgeler. Küçültülüp tek resimde toplandı: `icons/logolar.webp`. Bu resim gelmezse simgenin yerinde adın ilk harfi görünür.
-- **Çizimler:** açık simge takımlarından alınıp küçültülen, bazılarının rengi değiştirilen çizimler; `logos.js` içindedir. Multinet kartındaki işaret resmî simgenin ölçülerine göre yeniden çizildi.
+- **Çizimler:** açık simge takımlarından alınıp küçültülen, bazılarının rengi değiştirilen çizimler; `logos.js` içindedir. Multinet kartındaki işaret resmî simgenin ölçülerine göre yeniden çizildi. Dondurmacı külahı bu uygulama için çizildi, bir işletmenin logosu değildir.
 
 Çizimlerin kaynakları:
 

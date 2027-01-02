@@ -401,8 +401,8 @@
       const took = say(/^ald[iu][mk]$/), shop = forOut || /c[iu](?:l[ae]r)?$|dukkan|magaza|market|avm|site|istasyon/.test(k.replace(/^(?:kiraci|ogrenci)/, '')), into = t.some((x) => x.as === 'num' && (x.k === 'liraya' || /^y?[ae]$/.test(x.x))), take = took && !into && (/\b(?:maas|avans|kira|burs|prim|ikramiye|harclik|telif|temettu|iade|borc)(?:s?[iu])?\b/.test(k) || say(/^ucret/) || (source && !shop));
       const income = p.side ? p.side === 'in' : (acts.has('in') && !paidIt && !came) || acts.has('sell') || acts.has('due') || say(/^(?:iade|geliri$)/) || (acts.has('draw') && say(/^kredi$/)) || take || (forIn && !forOut && !given) || (known.income.has(k) && !known.spend.has(k) && !given);
       r.y = income ? 'in' : 'out';
-      const y = income ? 'income' : 'spend', mine = known[y].get(fold(full)), brand = K.brandOf(full), meal = income && refs.length && C.kindOf(data, ids[0]) === 'meal' && !full;
-      r.n = mine ? mine.n : brand && fold(brand.n) === fold(full) ? brand.n : title(full);
+      const y = income ? 'income' : 'spend', brand = K.brandOf(full), mine = known[y].get(k) || (brand?.sure && known[y].get(fold(brand.n))) || undefined, meal = income && refs.length && C.kindOf(data, ids[0]) === 'meal' && !full;
+      r.n = mine ? mine.n : brand?.sure ? brand.n : title(full);
       r.ct = meal ? 'yemekk' : mine?.ct || goodsOf(full, r.y) || K.guess(full, r.y) || '';
       if (k === 'telefon' && !income && !mine) r.ct = r.i !== 1 || r.a >= 300000 ? 'elektronik' : 'telefon'; // hat faturası değil, aygıt
       if (k === 'su' && !income && !mine && (took || r.a < 10000)) r.ct = 'market'; // fatura değil, içme suyu
@@ -434,9 +434,9 @@
   }
   const AMBIGUOUS = any('mavi file tabii getir marti karaca jolly gain zoom puma tod'), CASED = /(?:^|[^aeiu])(?:[ny]?[ae]|n?[dt][ae]n?)$/;
   function nameOf(words, known, signed, verb, sold) {
-    const isBrand = (k) => Boolean(K.brandOf(k)) && fold(K.brandOf(k).n) === k, is = (k) => K.named(k, 'out') || K.named(k, 'in') || known.spend.has(k) || known.income.has(k) || k === 'telefon' || isBrand(k), list = words.filter((x, i) => x.as !== 'link' || (i && words[i + 1] && !words[i + 1].as && !words[i - 1].as)), at = (l) => {
+    const isBrand = (k) => { const b = K.brandOf(k); return Boolean(b?.sure && !b.common); }, is = (k) => K.named(k, 'out') || K.named(k, 'in') || known.spend.has(k) || known.income.has(k) || k === 'telefon' || isBrand(k), list = words.filter((x, i) => x.as !== 'link' || (i && words[i + 1] && !words[i + 1].as && !words[i - 1].as)), at = (l) => {
       let out = [];
-      for (let i = 0; i < l.length;) { const [n, step] = phraseAt(l, i, is, signed) || [wordOf(l[i], i, l, is, signed), 1]; out.push({ n, at: l[i].at, brand: isBrand(fold(n)) && !AMBIGUOUS.test(fold(n)), last: l[i + step - 1] }); i += step; }
+      for (let i = 0; i < l.length;) { const [n, step] = phraseAt(l, i, is, signed) || [wordOf(l[i], i, l, is, signed), 1], k = fold(n), b = isBrand(k) && K.brandOf(k), sure = b && !AMBIGUOUS.test(k); out.push({ n: sure ? b.n : n, at: l[i].at, brand: Boolean(sure), last: l[i + step - 1] }); i += step; }
       const first = out[0], back = out.findIndex((x) => x.at > verb), end = out.at(-1);
       if (verb >= 0 && back > 0 && (end.last.x ? /^(?:[ny]?[ae]|n?[dt][ae]n?)$/ : CASED).test(end.last.x || (is(end.last.k) ? '' : end.last.k))) out = [...out.slice(back), ...out.slice(0, back)]; // 'çiçek aldım anneme' -> anneme çiçek
       const b = out.findIndex((x) => x.brand);
